@@ -76,7 +76,7 @@
   }
 
   function render(question) {
-    if (!question || typeof question.keys !== 'string') { return; }
+    if (!question || typeof question.id !== 'string' || typeof question.keys !== 'string') { return; }
     rootNode = rootNode || document.getElementById('stage-slot');
     if (!rootNode) { return; }
     rootNode.innerHTML = '';
