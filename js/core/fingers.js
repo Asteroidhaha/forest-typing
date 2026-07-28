@@ -22,6 +22,9 @@
     { id: 'thumb',    hand: 'both',  name: '拇指',  label: '大拇指',     color: '#A8C296', keys: ' ' }
   ];
 
+  ALL.forEach((finger) => Object.freeze(finger));
+  Object.freeze(ALL);
+
   const KEY_INDEX = ALL.reduce((acc, finger) => {
     for (const ch of finger.keys) { acc[ch] = finger; }
     return acc;

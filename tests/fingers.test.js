@@ -57,3 +57,24 @@ test('colorOf 按 id 返回色值', () => {
   assert.strictEqual(Fingers.colorOf('l-index'), '#A5D6A7');
   assert.strictEqual(Fingers.colorOf('nope'), null);
 });
+
+test('ALL、元素、forKey 返回值都是冻结的', () => {
+  // 验证 ALL 数组本身被冻结
+  assert.ok(Object.isFrozen(Fingers.ALL), 'ALL 数组应被冻结');
+
+  // 验证 ALL 中的每个元素都被冻结
+  for (const finger of Fingers.ALL) {
+    assert.ok(Object.isFrozen(finger), `${finger.id} 应被冻结`);
+  }
+
+  // 验证 forKey 返回的值是冻结的
+  const finger = Fingers.forKey('a');
+  assert.ok(Object.isFrozen(finger), 'forKey 返回的对象应被冻结');
+
+  // 验证修改冻结对象会失败
+  const originalLabel = finger.label;
+  assert.throws(() => {
+    finger.label = 'modified';
+  }, TypeError, '修改冻结对象应抛出 TypeError');
+  assert.strictEqual(finger.label, originalLabel, 'label 应保持不变');
+});
