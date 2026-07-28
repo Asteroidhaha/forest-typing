@@ -74,21 +74,21 @@ family	母
 family	父
 family	兄
 family	嫂
-family	甥
-family	侄
 family	亲
 family	家
 family	户
-family	妆
-family	岳
-family	姆
 family	婶
 family	伯
 family	辈
 family	娃
 family	童
-family	表
-family	堂
+family	疼
+family	养
+family	情
+family	陪
+family	聚
+family	老
+family	暖
 animals	兔	🐰
 animals	羊	🐑
 animals	马	🐴
@@ -148,7 +148,7 @@ animals	蚌
 animals	螺
 animals	蛤
 animals	鲶
-animals	壮
+animals	鼬
 plants	树	🌳
 plants	叶	🍂
 plants	花	🌸
@@ -188,12 +188,12 @@ plants	苔
 plants	菌
 plants	籽
 plants	桑
-plants	萌
-plants	蔓
-plants	丛
-plants	蒂
-plants	蕊
-plants	庄
+plants	干
+plants	秆
+plants	芳
+plants	荫
+plants	蕨
+plants	蓬
 nature	山	⛰️
 nature	水	💧
 nature	火	🔥
@@ -238,22 +238,22 @@ nature	阳
 nature	阴
 nature	晴
 nature	霞
-nature	矿
-nature	礁
 nature	溪
 nature	潮
-nature	沼
-nature	泽
-nature	洼
 nature	坑
-nature	漠
 nature	原
 nature	野
-nature	丘
-nature	陵
-nature	岭
 nature	崖
 nature	洞
+nature	岸
+nature	湾
+nature	洋
+nature	川
+nature	陡
+nature	荒
+nature	涌
+nature	雹
+nature	涧
 numbers	一	1️⃣
 numbers	二	2️⃣
 numbers	三	3️⃣
@@ -293,7 +293,7 @@ numbers	等
 numbers	连
 numbers	排
 numbers	位
-numbers	桩
+numbers	均
 position	上	⬆️
 position	下	⬇️
 position	左	⬅️
@@ -333,7 +333,7 @@ position	圈
 position	角
 position	界
 position	端
-position	状
+position	距
 verbs	走	🚶
 verbs	跑	🏃
 verbs	跳	🤸
@@ -437,13 +437,13 @@ colors	鲜
 colors	浓
 colors	淡
 colors	斑
-colors	杂
-colors	纯
-colors	染
-colors	涂
-colors	调
 colors	靛
-colors	装
+colors	赤
+colors	褐
+colors	朱
+colors	耀
+colors	炫
+colors	闪
 things	椅	🪑
 things	窗	🪟
 things	门	🚪
@@ -528,20 +528,15 @@ time	今
 time	昨
 time	明
 time	晨
-time	暮
-time	旦
 time	夕
 time	刻
 time	点
 time	历
-time	旬
 time	季
 time	岁
-time	龄
 time	久
 time	常
 time	永
-time	床
 time	初
 time	末
 time	终
@@ -552,13 +547,18 @@ time	过
 time	去
 time	来
 time	期
-time	阵
-time	瞬
-time	昼
-time	宵
 time	闲
 time	忙
-time	晓
+time	每
+time	刚
+time	才
+time	再
+time	又
+time	总
+time	先
+time	次
+time	回
+time	遍
 fruit	果	🍎
 fruit	梨	🍐
 fruit	桃	🍑
@@ -593,7 +593,6 @@ fruit	菱
 fruit	核
 fruit	仁
 fruit	酱
-fruit	渣
 fruit	粟
 fruit	蔬
 fruit	粒
@@ -603,7 +602,8 @@ fruit	熟
 fruit	生
 fruit	甜
 fruit	酸
-fruit	撞
+fruit	腌
+fruit	嫩
 food	饭	🍚
 food	面	🍜
 food	粥	🥣
@@ -642,13 +642,13 @@ food	炖
 food	烧
 food	蒸
 food	卤
-food	炸
 food	烹
 food	厨
 food	厅
 food	馆
 food	味
 food	爽
+food	焖
 school	学	🎓
 school	校	🏫
 school	课	📚
@@ -656,7 +656,6 @@ school	本	📓
 school	纸	📄
 school	字	✍️
 school	考	📝
-school	教	👩‍🏫
 school	友	🤝
 school	操	🤸
 school	体	🏃
@@ -664,8 +663,6 @@ school	美	🎨
 school	班
 school	词
 school	句
-school	篇
-school	章
 school	页
 school	册
 school	棒
@@ -681,21 +678,24 @@ school	队
 school	组
 school	员
 school	礼
-school	貌
-school	纪
-school	律
-school	育
-school	智
-school	德
-school	劳
 school	艺
 school	术
 school	创
 school	科
-school	史
-school	理
-school	化
-school	语
 school	文
-school	英
 school	幼
+school	板
+school	台
+school	齐
+school	静
+school	乖
+school	秀
+school	勤
+school	奖
+school	满
+school	迟
+school	到
+school	休
+school	铃
+school	号
+school	旗

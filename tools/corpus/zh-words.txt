@@ -314,17 +314,6 @@ numbers	号码
 numbers	序号
 numbers	一共
 numbers	总共
-numbers	总数
-numbers	个数
-numbers	数量
-numbers	数目
-numbers	整数
-numbers	小数
-numbers	奇数
-numbers	偶数
-numbers	正数
-numbers	负数
-numbers	分数
 numbers	一二三
 numbers	数不清
 numbers	一百
@@ -333,7 +322,18 @@ numbers	一万
 numbers	十分
 numbers	百倍
 numbers	一位
-numbers	一桩事
+numbers	全部
+numbers	一堆
+numbers	一群
+numbers	一套
+numbers	一串
+numbers	一叠
+numbers	一捆
+numbers	大概
+numbers	一份
+numbers	一副
+numbers	一样
+numbers	一件事
 position	上面	⬆️
 position	下面	⬇️
 position	左边	⬅️
@@ -498,7 +498,7 @@ colors	涂色
 colors	浅紫
 colors	深紫
 colors	乳白
-colors	天青色
+colors	米色
 things	椅子	🪑
 things	书包	🎒
 things	铅笔	✏️
@@ -795,7 +795,7 @@ school	问题
 school	科学
 school	历史
 school	地理
-school	化学
-school	物理
 school	幼儿
 school	教育
+school	手工课
+school	图画书

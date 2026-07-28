@@ -138,6 +138,15 @@ def check_quota(name: str, rows: list, quota: dict) -> None:
         sys.exit(f"{name} 合计应为 {total} 条，实际 {len(rows)} 条")
 
 
+# pypinyin 出错时的人工覆盖。每一条都必须注明为什么 pypinyin 是错的。
+# 键为语料条目原文，值为 (带声调拼音, 键盘形式)。
+PINYIN_OVERRIDES = {
+    # pypinyin 短语词典未收「炸鸡」，回退到单字默认 zhà（爆炸义）；
+    # 烹饪义应为 zhá，可对照 pypinyin 自己对「油炸」给出的 yóuzhá。
+    "炸鸡": ("zhájī", "zhaji"),
+}
+
+
 def build_chinese(path: pathlib.Path, quota: dict, is_word: bool) -> list:
     from pypinyin import pinyin, lazy_pinyin, Style
 
@@ -156,13 +165,27 @@ def build_chinese(path: pathlib.Path, quota: dict, is_word: bool) -> list:
             "NFC", "".join(x[0] for x in pinyin(text, style=Style.TONE))
         )
         keys = "".join(lazy_pinyin(text, v_to_u=False))
+
+        if text in PINYIN_OVERRIDES:
+            override_toned, override_keys = PINYIN_OVERRIDES[text]
+            if (override_toned, override_keys) == (toned, keys):
+                sys.exit(
+                    f"{path.name} 第 {lineno} 行: PINYIN_OVERRIDES[{text!r}] 与 pypinyin"
+                    f" 当前输出一致（{toned!r}/{keys!r}），这条覆盖已失效，请删除"
+                )
+            toned, keys = override_toned, override_keys
+
         if not keys.isascii() or not keys.isalpha():
             sys.exit(f"{path.name} 第 {lineno} 行拼音含非法字符: {text!r} -> {keys!r}")
 
         if is_word:
             difficulty = 2 if len(text) <= 2 else 3
         else:
-            difficulty = 1 if len(keys) <= 3 else (2 if len(keys) <= 5 else 3)
+            # 6+ 键的常用单字只有约 14 个、且全部来自 zhuang/chuang/shuang
+            # 音节族（双字母声母 zh/ch/sh 配上 4 字母韵母 uang 才够 6 键），
+            # 用 6 做第 3 档门槛会逼着每个主题塞入语义无关的字凑数。改用
+            # 2/4 门槛后，各主题能用语义贴切的常见字撑满第 3 档。
+            difficulty = 1 if len(keys) <= 2 else (2 if len(keys) <= 4 else 3)
 
         rows.append({"h": text, "p": toned, "k": keys, "e": emoji, "t": theme, "d": difficulty})
 
