@@ -1,13 +1,16 @@
 /* 由词库装配关卡列表。词库以参数注入，便于测试。 */
 (function (factory) {
   'use strict';
-  const api = factory();
+  const deps = (typeof module === 'object' && module.exports)
+    ? [require('./session.js'), require('./mastery.js')]
+    : [window.FT.Session, window.FT.Mastery];
+  const api = factory(deps[0], deps[1]);
   if (typeof module === 'object' && module.exports) { module.exports = api; }
   if (typeof window !== 'undefined') {
     window.FT = window.FT || {};
     window.FT.Levels = api;
   }
-})(function () {
+})(function (Session, Mastery) {
   'use strict';
 
   const QUESTIONS_PER_LEVEL = 10;
@@ -139,10 +142,21 @@
     ));
   }
 
+  // 从关卡题池抽出本轮题目：先把原始语料条目转成带 id 的 question，
+  // 再交给 Mastery.pick 按掌握度加权抽取。转换必须发生在抽取之前——
+  // Mastery.pick 用 question.id 查掌握度表，原始语料条目没有 id，
+  // 顺序颠倒会导致权重全部塌缩成均匀分布（见 C2）。
+  function pickQuestions(level, masteryMap, count, rng) {
+    const pool = (level && level.pool) || [];
+    const questions = pool.map(Session.toQuestion).filter(Boolean);
+    return Mastery.pick(questions, masteryMap, count, rng);
+  }
+
   return {
     QUESTIONS_PER_LEVEL,
     buildEnglish: (k, w) => linkOrder(buildEnglish(k, w)),
     buildChinese: (p, c, w) => linkOrder(buildChinese(p, c, w)),
-    isUnlocked
+    isUnlocked,
+    pickQuestions
   };
 });

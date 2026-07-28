@@ -49,10 +49,9 @@
 
   function startLevel(level) {
     currentLevel = level;
-    // 先转成 question 再抽题：question 带 id，Mastery.pick 才能按掌握度正确查表加权
-    // （level.pool 是原始语料条目，没有 id，见 C2）。
-    const questions = level.pool.map(FT.Session.toQuestion).filter(Boolean);
-    const picked = FT.Mastery.pick(questions, state.mastery, FT.Levels.QUESTIONS_PER_LEVEL);
+    // 抽题的完整链路（转 question 再按掌握度加权）收在 FT.Levels.pickQuestions 里，
+    // 顺序契约由核心层锁住，app.js 不再自行编排（见 C2）。
+    const picked = FT.Levels.pickQuestions(level, state.mastery, FT.Levels.QUESTIONS_PER_LEVEL);
     if (!picked.length) { return; }
 
     session = FT.Session.create(picked, Date.now());

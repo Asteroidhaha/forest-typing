@@ -168,3 +168,50 @@ test('空词库不抛错', () => {
   assert.deepStrictEqual(Levels.buildEnglish([], []), []);
   assert.deepStrictEqual(Levels.buildChinese([], [], []), []);
 });
+
+// 回归 C2 的真正接缝：pickQuestions 把「转 question」与「按掌握度抽取」整体收进核心层，
+// 这样 app.js 无法再把顺序写反而不被任何测试发现。用真实语料形状（{w,z,e,t,d} / {h,p,k,e,t,d}）
+// 构造题池，而不是 {id:'a'} 这种真实数据永远不会有的形状。
+test('pickQuestions 返回的每一项都有非空 id 与 keys', () => {
+  const level = {
+    pool: [
+      { w: 'cat', z: '猫', e: '🐱', t: 'animals', d: 1 },
+      { h: '兔子', p: 'tùzi', k: 'tuzi', e: '🐰', t: 'animals', d: 1 }
+    ]
+  };
+  const picked = Levels.pickQuestions(level, {}, 2, () => 0.5);
+  assert.strictEqual(picked.length, 2);
+  picked.forEach((q) => {
+    assert.ok(q.id, 'id 不应为空');
+    assert.ok(q.keys, 'keys 不应为空');
+  });
+});
+
+test('pickQuestions 按掌握度加权抽取，错题被高频抽中（锁住 C2 的转换顺序契约）', () => {
+  const level = {
+    pool: [
+      { w: 'cat', z: '猫', e: '🐱', t: 'animals', d: 1 },
+      { w: 'dog', z: '狗', e: '🐶', t: 'animals', d: 1 },
+      { w: 'pig', z: '猪', e: '🐷', t: 'animals', d: 1 },
+      { h: '兔子', p: 'tùzi', k: 'tuzi', e: '🐰', t: 'animals', d: 1 },
+      { h: '熊猫', p: 'xióngmāo', k: 'xiongmao', e: '🐼', t: 'animals', d: 1 }
+    ]
+  };
+  const mastered = { b: 2, s: 9, c: 9, k: 9, m: false, t: 0 };
+  const missed = { b: 2, s: 9, c: 9, k: 9, m: true, t: 0 };
+  const masteryMap = {
+    'en:cat': mastered,
+    'en:dog': mastered,
+    'en:pig': mastered,
+    'zh:兔子': missed,
+    'zh:熊猫': mastered
+  };
+
+  let hitCount = 0;
+  for (let seed = 0; seed < 100; seed += 1) {
+    const rng = () => (seed + 0.5) / 100;
+    const picked = Levels.pickQuestions(level, masteryMap, 1, rng);
+    if (picked[0].id === 'zh:兔子') { hitCount += 1; }
+  }
+  assert.ok(hitCount > 70, `错题应被高频抽中，实际 ${hitCount}/100`);
+});
