@@ -1795,7 +1795,13 @@ git commit -m "feat: 添加语料生成管线与 800 条英文词库"
 
 **关键点：`p`（带声调拼音）与 `k`（键盘形式）全部由 pypinyin 生成，绝不手写。**
 
-难度判定：单字按拼音键盘长度（≤3 → 1，4–5 → 2，6+ → 3）；词语按汉字数（2 字 → 2，3 字及以上 → 3）。
+难度判定：单字按拼音键盘长度（**≤2 → 1，3–4 → 2，5+ → 3**）；词语按汉字数（2 字 → 2，3 字及以上 → 3）。
+
+> **为什么第 3 档门槛是 5 而不是 6：** 拼音键长 6 以上的常用汉字总共只有约 14 个，且全部来自 `zhuang` / `chuang` / `shuang` 音节族（双 窗 床 装 撞 壮 妆 庄 桩 状 闯 创 霜 爽）。若用 6 做门槛，14 个主题各需一个才能凑满三档，必然逼着往主题里塞语义无关的字（fruit 塞「撞」、time 塞「床」）。改用 5 之后每个主题都有语义贴切的候选（things 有窗钟箱船墙、animals 有象熊虫、body 有胸掌、food 有蒸香凉）。
+>
+> **同时不要求每个主题都凑满三档。** `js/core/levels.js` 会自动跳过空组合，某主题只有两档就只产出两个关卡 —— 这比硬塞凑数字更诚实。
+
+**pypinyin 不是万能的，需要一个受控的覆盖表。** 实测它自身存在不一致：`油炸 → yóuzhá`（正确）但 `炸鸡 → zhàjī`（错误，应为 `zhájī`，`zhà` 是「爆炸」的读音）。原因是短语词典收了「油炸」没收「炸鸡」，后者回退到单字默认读音。因此脚本须提供 `PINYIN_OVERRIDES`，并**自检每条覆盖是否仍然必要**（若某条覆盖的值与 pypinyin 输出相同，说明它已失效或一开始就写错了，应报错 exit）——否则覆盖表会随 pypinyin 升级腐坏成一堆无效条目。
 
 **主题配额：**
 
@@ -1899,7 +1905,10 @@ def build_chinese(path: pathlib.Path, quota: dict, is_word: bool) -> list:
         if is_word:
             difficulty = 2 if len(text) <= 2 else 3
         else:
-            difficulty = 1 if len(keys) <= 3 else (2 if len(keys) <= 5 else 3)
+            # 门槛取 2/4 而非 3/5：拼音键长 6+ 的常用汉字只有约 14 个且全部
+            # 来自 zhuang/chuang/shuang 音节族，用 6 做第 3 档门槛会逼着每个
+            # 主题塞入语义无关的字。
+            difficulty = 1 if len(keys) <= 2 else (2 if len(keys) <= 4 else 3)
 
         rows.append({"h": text, "p": toned, "k": keys, "e": emoji, "t": theme, "d": difficulty})
 
