@@ -509,7 +509,7 @@ things	笼
 things	卡
 things	哨
 things	炮
-things	枪
+things	垫
 things	剑
 things	筷
 things	橱

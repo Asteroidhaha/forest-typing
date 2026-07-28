@@ -512,7 +512,7 @@ window.FT.Data.zhChars = [
   {"h": "卡", "p": "kǎ", "k": "ka", "e": "", "t": "things", "d": 1},
   {"h": "哨", "p": "shào", "k": "shao", "e": "", "t": "things", "d": 2},
   {"h": "炮", "p": "pào", "k": "pao", "e": "", "t": "things", "d": 2},
-  {"h": "枪", "p": "qiāng", "k": "qiang", "e": "", "t": "things", "d": 3},
+  {"h": "垫", "p": "diàn", "k": "dian", "e": "", "t": "things", "d": 2},
   {"h": "剑", "p": "jiàn", "k": "jian", "e": "", "t": "things", "d": 2},
   {"h": "筷", "p": "kuài", "k": "kuai", "e": "", "t": "things", "d": 2},
   {"h": "橱", "p": "chú", "k": "chu", "e": "", "t": "things", "d": 2},
