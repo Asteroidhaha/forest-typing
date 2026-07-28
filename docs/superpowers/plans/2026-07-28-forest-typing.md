@@ -710,13 +710,16 @@ test('抽取不重复', () => {
   assert.strictEqual(new Set(picked.map((x) => x.id)).size, 3);
 });
 
-test('错题在加权抽取中优先于已掌握条目', () => {
+test('错题标记的权重优先于盒号', () => {
+  // 五个条目盒号全部相同，只有 e 带错题标记 —— 必须如此才能隔离出
+  // 「m 优先于 b」这一个维度。若让 e 同时占据更低的盒号，即使删掉
+  // weightOf 里的 m 判断，e 仍会因盒号权重更高而被高频抽中，测试失去判别力。
   const map = {
     a: { b: 2, s: 9, c: 9, k: 9, m: false, t: 0 },
     b: { b: 2, s: 9, c: 9, k: 9, m: false, t: 0 },
     c: { b: 2, s: 9, c: 9, k: 9, m: false, t: 0 },
     d: { b: 2, s: 9, c: 9, k: 9, m: false, t: 0 },
-    e: { b: 0, s: 1, c: 0, k: 0, m: true, t: 0 }
+    e: { b: 2, s: 9, c: 9, k: 9, m: true, t: 0 }
   };
   let hitCount = 0;
   for (let seed = 0; seed < 100; seed += 1) {
