@@ -28,6 +28,7 @@
 
   function tone(freqFrom, freqTo, durationMs, type, delayMs) {
     if (!ctx || muted) { return; }
+    if (!Number.isFinite(freqFrom) || !Number.isFinite(durationMs)) { return; }
     const startAt = ctx.currentTime + (delayMs || 0) / 1000;
     const endAt = startAt + durationMs / 1000;
 
