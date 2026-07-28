@@ -78,7 +78,7 @@ test('小写题目大小写不敏感', () => {
 });
 
 test('大写题目要求真的按出大写，小写不算对', () => {
-  const upper = [{ id: 'key:A', keys: 'AB', item: {} }];
+  const upper = [{ id: 'key:AB', keys: 'AB', item: {} }];
   assert.strictEqual(Session.pressKey(Session.create(upper, 0), 'a', 1).event, 'miss');
   assert.strictEqual(Session.pressKey(Session.create(upper, 0), 'A', 1).event, 'hit');
 });
@@ -126,6 +126,13 @@ test('results 记录每题是否出过错', () => {
     { id: 'k:1', hadMiss: true },
     { id: 'k:2', hadMiss: false }
   ]);
+});
+
+test('word-done 时 finishedAt 仍未写入，session-done 时才写入', () => {
+  const afterFirstWord = typeAll(Session.create(Q, 0), 'as', 1).state;
+  assert.strictEqual(afterFirstWord.finishedAt, undefined);
+  const afterAll = typeAll(afterFirstWord, 'df', 3).state;
+  assert.strictEqual(afterAll.finishedAt, 4);
 });
 
 test('结束后继续按键不再改变状态', () => {

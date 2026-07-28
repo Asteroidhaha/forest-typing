@@ -110,9 +110,10 @@
     });
     const nextIndex = state.index + 1;
     const isDone = nextIndex >= state.questions.length;
+    const finished = isDone ? { finishedAt: now } : {};
 
     return {
-      state: { ...base, index: nextIndex, typed: '', results, isDone, finishedAt: now },
+      state: { ...base, index: nextIndex, typed: '', results, isDone, ...finished },
       event: isDone ? 'session-done' : 'word-done'
     };
   }
