@@ -1,0 +1,135 @@
+/* 由词库装配关卡列表。词库以参数注入，便于测试。 */
+(function (factory) {
+  'use strict';
+  const api = factory();
+  if (typeof module === 'object' && module.exports) { module.exports = api; }
+  if (typeof window !== 'undefined') {
+    window.FT = window.FT || {};
+    window.FT.Levels = api;
+  }
+})(function () {
+  'use strict';
+
+  const QUESTIONS_PER_LEVEL = 10;
+
+  const EN_THEME_META = {
+    sight1: { title: '常见词 一', icon: '⭐' },
+    sight2: { title: '常见词 二', icon: '⭐' },
+    sight3: { title: '常见词 三', icon: '⭐' },
+    sight4: { title: '常见词 四', icon: '⭐' },
+    animals: { title: '动物', icon: '🐘' },
+    food: { title: '食物果蔬', icon: '🍜' },
+    colors: { title: '颜色形状', icon: '🎨' },
+    numbers: { title: '数字时间', icon: '🔢' },
+    body: { title: '身体家庭', icon: '👋' },
+    home: { title: '家居衣物', icon: '🛋️' },
+    school: { title: '学校用品', icon: '🎒' },
+    nature: { title: '自然天气', icon: '🌦️' },
+    transport: { title: '交通', icon: '🚗' },
+    play: { title: '运动玩具', icon: '⚽' },
+    verbs: { title: '动作', icon: '🏃' },
+    feelings: { title: '感受', icon: '😊' }
+  };
+
+  const ZH_THEME_META = {
+    body: { title: '身体', icon: '👋' },
+    family: { title: '家人', icon: '👨‍👩‍👧' },
+    animals: { title: '动物', icon: '🐰' },
+    plants: { title: '植物', icon: '🌱' },
+    nature: { title: '自然', icon: '⛰️' },
+    numbers: { title: '数字', icon: '🔢' },
+    position: { title: '方位', icon: '🧭' },
+    verbs: { title: '动作', icon: '🏃' },
+    colors: { title: '颜色', icon: '🎨' },
+    things: { title: '器物', icon: '🏺' },
+    time: { title: '时间', icon: '🕐' },
+    fruit: { title: '果蔬', icon: '🍎' },
+    food: { title: '食物', icon: '🍜' },
+    school: { title: '学校', icon: '🎒' }
+  };
+
+  const DIFFICULTY_LABEL = { 1: '入门', 2: '进阶', 3: '挑战' };
+
+  function themeMeta(table, theme) {
+    return table[theme] || { title: theme, icon: '🌿' };
+  }
+
+  function groupByThemeAndDifficulty(items) {
+    return items.reduce((acc, item) => {
+      const key = item.t + '.' + item.d;
+      if (!acc[key]) { acc[key] = { theme: item.t, difficulty: item.d, items: [] }; }
+      acc[key].items.push(item);
+      return acc;
+    }, Object.create(null));
+  }
+
+  function wordLevels(items, track, stage, metaTable) {
+    const groups = groupByThemeAndDifficulty(items);
+    return Object.keys(groups).map((key) => {
+      const group = groups[key];
+      const meta = themeMeta(metaTable, group.theme);
+      return {
+        id: track + '.' + stage + '.' + group.theme + '.' + group.difficulty,
+        track,
+        stage,
+        title: meta.title + ' · ' + (DIFFICULTY_LABEL[group.difficulty] || group.difficulty),
+        icon: meta.icon,
+        pool: group.items.slice()
+      };
+    });
+  }
+
+  function buildEnglish(enKeys, enWords) {
+    const keyLevels = enKeys.map((drill) => ({
+      id: 'en.keys.' + drill.id,
+      track: 'en',
+      stage: 'keys',
+      title: drill.title,
+      icon: '⌨️',
+      pool: [...drill.chars].map((ch) => ({ s: ch }))
+    }));
+    return keyLevels.concat(wordLevels(enWords, 'en', 'words', EN_THEME_META));
+  }
+
+  const PINYIN_STAGES = [
+    { key: 'shengmu', title: '声母', icon: '🏮' },
+    { key: 'yunmu', title: '韵母', icon: '🏮' },
+    { key: 'zhengti', title: '整体认读', icon: '🏮' }
+  ];
+
+  function buildChinese(zhPinyin, zhChars, zhWords) {
+    const pinyinLevels = PINYIN_STAGES
+      .map((stage) => ({
+        id: 'zh.pinyin.' + stage.key,
+        track: 'zh',
+        stage: 'pinyin',
+        title: stage.title,
+        icon: stage.icon,
+        pool: zhPinyin.filter((entry) => entry.t === stage.key)
+      }))
+      .filter((level) => level.pool.length > 0);
+
+    return pinyinLevels
+      .concat(wordLevels(zhChars, 'zh', 'chars', ZH_THEME_META))
+      .concat(wordLevels(zhWords, 'zh', 'words', ZH_THEME_META));
+  }
+
+  function isUnlocked(level, progress) {
+    if (!level || !level.prevId) { return true; }
+    const prev = progress && progress[level.prevId];
+    return Boolean(prev && prev.best >= 1);
+  }
+
+  function linkOrder(levels) {
+    return levels.map((level, i) => (
+      i === 0 ? level : { ...level, prevId: levels[i - 1].id }
+    ));
+  }
+
+  return {
+    QUESTIONS_PER_LEVEL,
+    buildEnglish: (k, w) => linkOrder(buildEnglish(k, w)),
+    buildChinese: (p, c, w) => linkOrder(buildChinese(p, c, w)),
+    isUnlocked
+  };
+});
