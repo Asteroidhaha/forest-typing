@@ -1808,15 +1808,15 @@ git commit -m "feat: 添加语料生成管线与 800 条英文词库"
 | | 主题 key | 单字数 | 词语数 |
 |---|---|---|---|
 | 身体 | `body` | 50 | 55 |
-| 家人 | `family` | 40 | 55 |
-| 动物 | `animals` | 60 | 60 |
+| 家人 | `family` | 30 | 55 |
+| 动物 | `animals` | 72 | 60 |
 | 植物 | `plants` | 45 | 55 |
 | 自然 | `nature` | 60 | 60 |
-| 数字 | `numbers` | 40 | 50 |
-| 方位 | `position` | 40 | 50 |
-| 动作 | `verbs` | 80 | 70 |
-| 颜色 | `colors` | 30 | 45 |
-| 器物 | `things` | 70 | 70 |
+| 数字 | `numbers` | 30 | 50 |
+| 方位 | `position` | 32 | 50 |
+| 动作 | `verbs` | 92 | 70 |
+| 颜色 | `colors` | 22 | 45 |
+| 器物 | `things` | 82 | 70 |
 | 时间 | `time` | 45 | 55 |
 | 果蔬 | `fruit` | 45 | 55 |
 | 食物 | `food` | 45 | 60 |
@@ -1856,9 +1856,14 @@ ZH_THEMES = (
 # 每主题精确配额。脚本必须逐主题校验 —— 只校验总数的话，把某行主题名
 # 打错、或在两个主题间挪错条目，只要总数不变就会静默通过，而 levels.js
 # 的孤儿告警只是软警告不会中断。
+# 单字配额按「汉语里儿童适龄单字的实际容量」定，不是平均分配。
+# colors 只有 22：孩子认识的颜色字（红黄蓝绿白黑紫灰橙粉青棕 +
+# 色彩亮暗深浅淡浓艳斑纹）总共就这么多，配额一旦超过容量就只能塞
+# 绑定语素（朱/褐/耀/炫）。family / numbers / position 同理。
+# animals / things / verbs 的适龄单字远远富余，多出来的额度放这里。
 ZH_CHAR_QUOTA = {
-    "body": 50, "family": 40, "animals": 60, "plants": 45, "nature": 60,
-    "numbers": 40, "position": 40, "verbs": 80, "colors": 30, "things": 70,
+    "body": 50, "family": 30, "animals": 72, "plants": 45, "nature": 60,
+    "numbers": 30, "position": 32, "verbs": 92, "colors": 22, "things": 82,
     "time": 45, "fruit": 45, "food": 45, "school": 50,
 }
 ZH_WORD_QUOTA = {
