@@ -953,9 +953,19 @@ test('小写题目大小写不敏感', () => {
 });
 
 test('大写题目要求真的按出大写，小写不算对', () => {
-  const upper = [{ id: 'key:A', keys: 'A', item: {} }];
+  // keys 必须至少两个字符：单字符题目按对会直接触发 session-done 而非 hit。
+  const upper = [{ id: 'key:AB', keys: 'AB', item: {} }];
   assert.strictEqual(Session.pressKey(Session.create(upper, 0), 'a', 1).event, 'miss');
   assert.strictEqual(Session.pressKey(Session.create(upper, 0), 'A', 1).event, 'hit');
+});
+
+test('finishedAt 只在整场结束时写入', () => {
+  let s = Session.create(Q, 0);
+  s = typeAll(s, 'as').state;
+  assert.strictEqual(s.finishedAt, undefined, 'word-done 时不应写入 finishedAt');
+  s = typeAll(s, 'df', 100).state;
+  assert.strictEqual(s.isDone, true);
+  assert.strictEqual(s.finishedAt, 101);
 });
 
 test('大写题目打错同样不前进', () => {
@@ -1171,11 +1181,12 @@ Expected: FAIL —— `Cannot find module '../js/core/session.js'`
     });
     const nextIndex = state.index + 1;
     const isDone = nextIndex >= state.questions.length;
+    const next = { ...base, index: nextIndex, typed: '', results, isDone };
+    // finishedAt 只在整场结束时写入。若每题都写，结算屏用它算速度会拿到
+    // 「最后一题开始前」的中间态时间戳，算出偏小的耗时、偏高的速度。
+    if (isDone) { next.finishedAt = now; }
 
-    return {
-      state: { ...base, index: nextIndex, typed: '', results, isDone, finishedAt: now },
-      event: isDone ? 'session-done' : 'word-done'
-    };
+    return { state: next, event: isDone ? 'session-done' : 'word-done' };
   }
 
   function accuracy(state) {
@@ -3245,7 +3256,7 @@ git commit -m "feat: 添加题目卡片、输入槽位与狐狸反馈"
   - `FT.Screens.renderTopbar(state)` → 刷新星星与今日进度
   - `FT.Screens.renderLevels(track, levels, progress, onPick)` → 渲染关卡网格
   - `FT.Screens.showTrack(track)` → 显示某条学习线的关卡列表
-  - `FT.Screens.renderResult(payload)` → `payload = { stars, accuracy, newItems, maxCombo }`
+  - `FT.Screens.renderResult(payload)` → `payload = { stars, accuracy, newItems, maxCombo, kpm }`；`kpm` 为每分钟正确按键数，仅展示、不参与星级
   - `FT.Screens.renderStats(state, levelsByTrack)` → 填充成绩面板
   - `FT.Screens.toggleStats()` → 展开/收起成绩面板，返回展开后的可见性
   - `FT.Screens.setImeWarning(isVisible)`
@@ -3336,6 +3347,7 @@ git commit -m "feat: 添加题目卡片、输入槽位与狐狸反馈"
     if (detail) {
       const percent = Math.round(payload.accuracy * 100);
       const parts = ['准确率 ' + percent + '%'];
+      if (payload.kpm > 0) { parts.push('每分钟 ' + payload.kpm + ' 键'); }
       if (payload.maxCombo >= 5) { parts.push('最高连击 ' + payload.maxCombo); }
       detail.textContent = parts.join(' · ');
     }
@@ -3431,7 +3443,7 @@ FT.Screens.showTrack('zh');
 FT.Screens.renderTopbar({ stars: 12, daily: { done: 2, goal: 3 } });
 FT.Screens.show('result');
 FT.Screens.renderResult({
-  stars: 3, accuracy: 0.97, maxCombo: 8,
+  stars: 3, accuracy: 0.97, maxCombo: 8, kpm: 42,
   newItems: [{ text: '苹果', emoji: '🍎', lang: 'zh-CN' }]
 });
 FT.Screens.setImeWarning(true);
@@ -3477,6 +3489,7 @@ git commit -m "feat: 添加三屏切换、关卡列表与结算屏"
 
   const IME_HIDE_MS = 4000;
   const NEXT_QUESTION_MS = 700;
+  const MS_PER_MINUTE = 60000;
 
   const storage = FT.Storage.create();
   let state = FT.Storage.rollDaily(storage.load(), todayString());
@@ -3546,10 +3559,17 @@ git commit -m "feat: 添加三屏切换、关卡列表与结算屏"
       .filter((entry) => entry.text);
   }
 
+  function keysPerMinute() {
+    const elapsed = (session.finishedAt || Date.now()) - session.startedAt;
+    if (elapsed <= 0) { return 0; }
+    return Math.round(session.correctKeys / (elapsed / MS_PER_MINUTE));
+  }
+
   function finishSession() {
     const accuracy = FT.Session.accuracy(session);
     const stars = FT.Session.stars(accuracy);
     const newItems = collectNewItems();
+    const kpm = keysPerMinute();
     const now = Date.now();
 
     const mastery = { ...state.mastery };
@@ -3569,7 +3589,7 @@ git commit -m "feat: 添加三屏切换、关卡列表与结算屏"
     });
 
     FT.Audio.win();
-    FT.Screens.renderResult({ stars, accuracy, newItems, maxCombo: session.maxCombo });
+    FT.Screens.renderResult({ stars, accuracy, newItems, kpm, maxCombo: session.maxCombo });
     FT.Screens.show('result');
   }
 
@@ -3795,6 +3815,7 @@ console.log(FT.Levels.buildEnglish([], []));   // 期望 []，不抛错
 ## 结算屏
 - [ ] 星级符合准确率三档（≥95% 三星 / ≥85% 两星 / 其余一星）
 - [ ] 任何情况下都不出现 0 星
+- [ ] 显示每分钟正确按键数，且它不影响星级
 - [ ] 新词列表可点击朗读
 
 ## 持久化
