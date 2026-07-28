@@ -829,7 +829,7 @@ Expected: FAIL —— `Cannot find module '../js/core/mastery.js'`
 node --test tests/mastery.test.js
 ```
 
-Expected: PASS，13 项测试全绿
+Expected: PASS，18 项测试全绿
 
 - [ ] **Step 5: 提交**
 
@@ -1338,8 +1338,39 @@ test('所有关卡 id 唯一', () => {
 });
 
 test('所有关卡题池非空', () => {
-  const all = Levels.buildEnglish(EN_KEYS, EN_WORDS);
-  assert.ok(all.every((l) => l.pool.length > 0));
+  const en = Levels.buildEnglish(EN_KEYS, EN_WORDS);
+  const zh = Levels.buildChinese(ZH_PINYIN, ZH_CHARS, ZH_WORDS);
+  assert.ok(en.every((l) => l.pool.length > 0));
+  assert.ok(zh.every((l) => l.pool.length > 0));
+});
+
+test('关卡顺序与词库数组顺序无关', () => {
+  const forward = Levels.buildEnglish(EN_KEYS, EN_WORDS).map((l) => l.id);
+  const reversed = Levels.buildEnglish(EN_KEYS, EN_WORDS.slice().reverse()).map((l) => l.id);
+  assert.deepStrictEqual(reversed, forward);
+});
+
+test('同一主题内难度按 1→2→3 升序', () => {
+  const ids = Levels.buildEnglish(EN_KEYS, EN_WORDS)
+    .filter((l) => l.id.indexOf('en.words.animals.') === 0)
+    .map((l) => l.id);
+  assert.deepStrictEqual(ids, ['en.words.animals.1', 'en.words.animals.2']);
+});
+
+test('主题不在元数据表中的词条被跳过，不影响其它关卡', () => {
+  const withOrphan = EN_WORDS.concat({ w: 'zzz', z: '?', e: '', t: 'nosuchtheme', d: 1 });
+  const ids = Levels.buildEnglish(EN_KEYS, withOrphan).map((l) => l.id);
+  assert.ok(!ids.some((id) => id.indexOf('nosuchtheme') >= 0));
+  assert.ok(ids.includes('en.words.animals.1'));
+});
+
+test('第三关及更后的关卡遵守链式解锁', () => {
+  const levels = Levels.buildEnglish(EN_KEYS, EN_WORDS);
+  assert.strictEqual(Levels.isUnlocked(levels[2], {}), false);
+  const onlyFirst = { [levels[0].id]: { best: 1 } };
+  assert.strictEqual(Levels.isUnlocked(levels[2], onlyFirst), false);
+  const firstTwo = { ...onlyFirst, [levels[1].id]: { best: 2 } };
+  assert.strictEqual(Levels.isUnlocked(levels[2], firstTwo), true);
 });
 
 test('首关恒解锁', () => {
@@ -1429,40 +1460,51 @@ Expected: FAIL —— `Cannot find module '../js/core/levels.js'`
     return table[theme] || { title: theme, icon: '🌿' };
   }
 
-  function groupByThemeAndDifficulty(items) {
-    return items.reduce((acc, item) => {
-      const key = item.t + '.' + item.d;
-      if (!acc[key]) { acc[key] = { theme: item.t, difficulty: item.d, items: [] }; }
-      acc[key].items.push(item);
-      return acc;
-    }, Object.create(null));
-  }
+  const DIFFICULTIES = [1, 2, 3];
 
+  // 关卡顺序必须由代码里的元数据表决定，绝不能来自词库数组的出现顺序 ——
+  // 人工撰写的语料无法保证按主题+难度排列，一旦顺序随数据浮动，
+  // linkOrder 生成的解锁链就会乱，可能让「挑战」难度先于「入门」解锁。
   function wordLevels(items, track, stage, metaTable) {
-    const groups = groupByThemeAndDifficulty(items);
-    return Object.keys(groups).map((key) => {
-      const group = groups[key];
-      const meta = themeMeta(metaTable, group.theme);
-      return {
-        id: track + '.' + stage + '.' + group.theme + '.' + group.difficulty,
-        track,
-        stage,
-        title: meta.title + ' · ' + (DIFFICULTY_LABEL[group.difficulty] || group.difficulty),
-        icon: meta.icon,
-        pool: group.items.slice()
-      };
+    const themes = Object.keys(metaTable);
+    const orphans = items
+      .map((item) => item.t)
+      .filter((theme) => themes.indexOf(theme) < 0);
+    if (orphans.length) {
+      // 开发期诊断：主题 key 写错会让词条被静默丢弃，这里让它显形。
+      console.warn('[levels] 词条主题不在元数据表中，已跳过：', [...new Set(orphans)].join(', '));
+    }
+
+    const levels = [];
+    themes.forEach((theme) => {
+      DIFFICULTIES.forEach((difficulty) => {
+        const pool = items.filter((item) => item.t === theme && item.d === difficulty);
+        if (!pool.length) { return; }
+        const meta = themeMeta(metaTable, theme);
+        levels.push({
+          id: track + '.' + stage + '.' + theme + '.' + difficulty,
+          track,
+          stage,
+          title: meta.title + ' · ' + (DIFFICULTY_LABEL[difficulty] || difficulty),
+          icon: meta.icon,
+          pool
+        });
+      });
     });
+    return levels;
   }
 
   function buildEnglish(enKeys, enWords) {
-    const keyLevels = enKeys.map((drill) => ({
-      id: 'en.keys.' + drill.id,
-      track: 'en',
-      stage: 'keys',
-      title: drill.title,
-      icon: '⌨️',
-      pool: [...drill.chars].map((ch) => ({ s: ch }))
-    }));
+    const keyLevels = enKeys
+      .map((drill) => ({
+        id: 'en.keys.' + drill.id,
+        track: 'en',
+        stage: 'keys',
+        title: drill.title,
+        icon: '⌨️',
+        pool: [...drill.chars].map((ch) => ({ s: ch }))
+      }))
+      .filter((level) => level.pool.length > 0);
     return keyLevels.concat(wordLevels(enWords, 'en', 'words', EN_THEME_META));
   }
 
@@ -1516,7 +1558,7 @@ Expected: FAIL —— `Cannot find module '../js/core/levels.js'`
 node --test tests/levels.test.js
 ```
 
-Expected: PASS，13 项测试全绿
+Expected: PASS，18 项测试全绿
 
 - [ ] **Step 5: 全量回归并提交**
 
