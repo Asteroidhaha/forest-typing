@@ -1,0 +1,329 @@
+/* ── 顶栏 ───────────────────────────── */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 900px;
+  gap: var(--gap-md);
+  color: var(--ink-soft);
+  font-size: 15px;
+}
+
+.topbar .title { color: var(--ink); font-weight: 600; }
+.topbar .spacer { flex: 1; }
+
+#star-count { color: var(--star); font-weight: 700; }
+
+.icon-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: var(--radius-sm);
+  padding: var(--gap-xs) var(--gap-sm);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 18px;
+  line-height: 1;
+}
+
+/* ── 输入法横幅 ──────────────────────── */
+#ime-banner {
+  display: none;
+  width: 100%;
+  max-width: 900px;
+  margin-bottom: var(--gap-sm);
+  padding: var(--gap-sm) var(--gap-md);
+  border-radius: var(--radius-sm);
+  background: var(--persimmon-soft);
+  color: var(--ink);
+  text-align: center;
+}
+
+#ime-banner.is-visible { display: block; }
+
+/* ── 题目卡片 ────────────────────────── */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  padding: var(--gap-lg);
+  text-align: center;
+}
+
+.q-emoji { font-size: 84px; line-height: 1.1; }
+
+.q-main { font-size: 56px; font-weight: 700; letter-spacing: 0.12em; }
+.q-pinyin { font-size: 24px; color: var(--ink-soft); letter-spacing: 0.08em; }
+.q-gloss { font-size: 20px; color: var(--ink-soft); }
+
+/* ── 输入槽位 ────────────────────────── */
+.slots { display: flex; gap: var(--gap-sm); justify-content: center; margin-top: var(--gap-lg); }
+
+.slot {
+  width: 40px;
+  border-bottom: 3px solid var(--border);
+  font-size: 34px;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.slot.is-filled { border-bottom-color: var(--correct); animation: drop-in var(--dur-drop) var(--ease-bounce); }
+/* 柿橙 + 呼吸光：和虚拟键盘 .kb-key.is-next 用同一种"这里等你"的视觉语言，
+   橙(正在这里) vs 绿(已完成) 的色相对比比单纯的边框细线醒目得多。 */
+.slot.is-active { border-bottom-color: var(--persimmon); animation: breathe-persimmon var(--dur-breathe) ease-in-out infinite; }
+.slot.is-shaking { animation: shake var(--dur-shake) ease-in-out; }
+
+@keyframes breathe-persimmon {
+  0%, 100% { box-shadow: 0 0 0 0 var(--persimmon-soft); }
+  50% { box-shadow: 0 0 0 6px rgba(224, 138, 75, 0.35); }
+}
+
+/* ── 虚拟键盘 ────────────────────────── */
+/* 逐行右移模拟真实 ANSI 键盘的错位（Tab/Caps/Shift 造成的起始位移），
+   让孩子在屏幕上练出的位置记忆能迁移到物理键盘。键距 = 44px 键宽 + 4px 间距 = 48px。 */
+.keyboard { display: flex; flex-direction: column; gap: var(--gap-xs); align-items: flex-start; }
+.kb-row { display: flex; gap: var(--gap-xs); }
+
+.keyboard > .kb-row:nth-child(1) { margin-left: 0; }      /* qwertyuiop：基准行 */
+.keyboard > .kb-row:nth-child(2) { margin-left: 12px; }   /* home 行右移 0.25 键距（Caps 位） */
+.keyboard > .kb-row:nth-child(3) { margin-left: 36px; }   /* 底行右移 0.75 键距（Shift 位） */
+.keyboard > .kb-row:nth-child(4) { margin-left: 150px; }  /* 空格行，落在键盘块中段 */
+
+.kb-key {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-bottom-width: 3px;
+  font-size: 16px;
+  color: var(--ink);
+  user-select: none;
+  position: relative;
+}
+
+.kb-key.kb-space { width: 240px; }
+.kb-key.is-next { animation: breathe var(--dur-breathe) ease-in-out infinite; border-color: var(--moss); }
+.kb-key.is-down { transform: translateY(2px); border-bottom-width: 1px; }
+.kb-key.is-shaking { animation: shake var(--dur-shake) ease-in-out; }
+
+/* v 键角标：内嵌在键内右上角，不悬浮、不受行间距影响，避免被误认成相邻键的提示 */
+.kb-key .u-hint {
+  position: absolute;
+  top: 2px;
+  right: 3px;
+  font-size: 11px;
+  line-height: 1;
+  font-weight: 700;
+  color: var(--moss-deep);
+}
+
+#finger-hint { color: var(--ink-soft); font-size: 14px; margin-bottom: var(--gap-sm); }
+
+/* ── 狐狸 ───────────────────────────── */
+#fox { font-size: 60px; transition: transform var(--dur-drop) var(--ease-bounce); }
+#fox[data-mood="cheer"] { transform: scale(1.15) rotate(-6deg); }
+#fox[data-mood="tilt"] { transform: rotate(12deg); }
+.fox-line { color: var(--ink); font-size: 18px; font-weight: 600; }
+.fox-flame { color: var(--persimmon); font-weight: 700; }
+
+/* ── 星星与关卡 ──────────────────────── */
+/* 结算屏专用，是全屏最大的元素，撑起"你做到了"的高光时刻 */
+.stars { color: var(--star); font-size: 60px; letter-spacing: 0.1em; }
+
+.flying-star {
+  position: fixed;
+  color: var(--star);
+  font-size: 28px;
+  pointer-events: none;
+  transition: transform var(--dur-star) var(--ease-out), opacity var(--dur-star) var(--ease-out);
+}
+
+.level-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: var(--gap-md);
+  width: 100%;
+  max-width: 900px;
+  overflow-y: auto;
+}
+/* 同上：class 的 display:grid 会架空 [hidden] 的 UA 默认规则，
+   导致切换学习线时两条 track 的关卡网格同时占位显示。 */
+.level-grid[hidden] { display: none; }
+
+.level-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: var(--gap-md);
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  font-size: 16px;
+  color: var(--ink);
+  box-shadow: var(--shadow-soft);
+}
+
+.level-card:hover:not(:disabled) { box-shadow: var(--shadow-lift); }
+.level-card:disabled { opacity: 0.45; cursor: not-allowed; }
+.level-card .lv-icon { font-size: 28px; }
+.level-card .lv-stars { color: var(--star); }
+
+/* 关卡分组标题：把长网格拆成几段可理解的小节，跨所有列 */
+.level-group-heading {
+  grid-column: 1 / -1;
+  color: var(--ink-soft);
+  font-size: 14px;
+  font-weight: 700;
+  margin-top: var(--gap-sm);
+}
+.level-group-heading:first-child { margin-top: 0; }
+
+/* ── 成绩面板 ────────────────────────── */
+.text-link {
+  border: none;
+  background: none;
+  color: var(--ink-soft);
+  font-family: inherit;
+  font-size: 14px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+#stats-panel { margin-top: var(--gap-md); min-width: 320px; }
+.stat-row { display: flex; justify-content: space-between; gap: var(--gap-lg); padding: var(--gap-xs) 0; }
+.stat-row .stat-value { color: var(--moss-deep); font-weight: 700; }
+
+/* ── 首页大入口 ──────────────────────── */
+.home-main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  gap: var(--gap-xl);
+}
+
+/* 学习线选择视图（狐狸问候 + 两张大卡片）与关卡列表视图二选一显示。
+   两者都显式声明 display:flex，specificity 比 [hidden] 的 UA 默认规则高，
+   必须再加一条 [hidden] 覆盖，否则 hidden 属性会被"架空"、两块视图同时占位。 */
+#track-picker-view { display: flex; flex-direction: column; align-items: center; gap: var(--gap-xl); }
+#track-picker-view[hidden] { display: none; }
+
+#level-view {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--gap-sm);
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+#level-view[hidden] { display: none; }
+
+#btn-track-back { align-self: flex-start; }
+
+.home-hero { display: flex; flex-direction: column; align-items: center; gap: var(--gap-sm); }
+.home-fox { font-size: 64px; }
+.home-greet { color: var(--ink); font-size: 20px; font-weight: 600; }
+
+.track-picker { display: flex; gap: var(--gap-lg); }
+
+.track-card {
+  width: 260px;
+  padding: var(--gap-xl) var(--gap-lg);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow-soft);
+  cursor: pointer;
+  font-family: inherit;
+  color: var(--ink);
+  text-align: center;
+}
+
+.track-card:hover:not(:disabled) { box-shadow: var(--shadow-lift); }
+.track-card:disabled { opacity: 0.45; cursor: not-allowed; }
+.track-card .tc-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  font-size: 64px;
+}
+.track-card .tc-name { font-size: 24px; font-weight: 700; margin-top: var(--gap-sm); }
+.track-card .tc-sub { color: var(--ink-soft); margin-top: var(--gap-xs); }
+
+.track-card[data-track="zh"] .tc-icon { background: var(--persimmon-soft); }
+.track-card[data-track="en"] .tc-icon { background: var(--moss-soft); }
+.track-card[data-track="zh"]:hover { border-color: var(--persimmon); }
+.track-card[data-track="en"]:hover { border-color: var(--moss); }
+
+/* ── 结算屏 ─────────────────────────── */
+.result-main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  width: 100%;
+}
+
+.result-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--gap-sm);
+  width: 100%;
+  max-width: 420px;
+}
+
+.result-fox { font-size: 56px; animation: drop-in var(--dur-drop) var(--ease-bounce); }
+
+.result-level { color: var(--ink-soft); font-size: 14px; }
+.result-level:empty { display: none; }
+
+.result-praise { font-size: 26px; font-weight: 700; color: var(--ink); }
+
+#result-new-items { display: flex; flex-wrap: wrap; gap: var(--gap-xs); justify-content: center; }
+.result-new-heading { width: 100%; font-weight: 600; color: var(--ink); margin-bottom: var(--gap-xs); }
+
+.result-divider { width: 100%; max-width: 260px; border-top: 1px solid var(--border); margin: var(--gap-xs) 0; }
+
+.result-detail { color: var(--ink-soft); font-size: 13px; }
+
+.result-actions { display: flex; gap: var(--gap-md); margin-top: var(--gap-xs); }
+
+.btn-primary {
+  background: var(--moss);
+  color: var(--surface);
+  border: none;
+  border-radius: var(--radius-md);
+  padding: var(--gap-sm) var(--gap-xl);
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--shadow-soft);
+}
+.btn-primary:hover { box-shadow: var(--shadow-lift); }
+
+.btn-secondary {
+  background: var(--surface);
+  color: var(--ink-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: var(--gap-sm) var(--gap-lg);
+  font-family: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}

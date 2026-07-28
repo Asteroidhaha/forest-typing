@@ -1,0 +1,803 @@
+# word	中文	emoji	theme
+# 主题 key 见 js/core/levels.js 的 EN_THEME_META
+# emoji 可留空，抽象词不必硬凑
+blue	蓝色	🔵	sight1
+down	向下	⬇️	sight1
+find	找到	🔍	sight1
+funny	好笑	😄	sight1
+help	帮忙	🆘	sight1
+jump	跳	🤸	sight1
+look	看	👀	sight1
+one	一	1️⃣	sight1
+play	玩	🎲	sight1
+red	红色	🔴	sight1
+run	跑	🏃	sight1
+three	三	3️⃣	sight1
+two	二	2️⃣	sight1
+up	向上	⬆️	sight1
+yellow	黄色	🟡	sight1
+cut	剪	✂️	sight1
+hot	热的	🔥	sight1
+draw	画画	🎨	sight1
+grow	长大	🌱	sight1
+a	一个		sight1
+and	和		sight1
+away	离开		sight1
+big	大的		sight1
+can	能够		sight1
+come	来		sight1
+for	为了		sight1
+go	走		sight1
+here	这里		sight1
+i	我		sight1
+in	里面		sight1
+is	是		sight1
+it	它		sight1
+little	小的		sight1
+make	做		sight1
+me	我		sight1
+my	我的		sight1
+not	不		sight1
+said	说了		sight1
+see	看见		sight1
+the	这个		sight1
+to	到		sight1
+we	我们		sight1
+where	哪里		sight1
+you	你		sight1
+far	远的		sight1
+got	得到		sight1
+full	满的		sight1
+hold	拿着		sight1
+keep	留住		sight1
+fall	摔倒		sight1
+black	黑色	⚫	sight2
+brown	棕色	🟤	sight2
+eat	吃	🍽️	sight2
+four	四	4️⃣	sight2
+good	好的	👍	sight2
+like	喜欢	❤️	sight2
+please	请	🙏	sight2
+pretty	漂亮	💐	sight2
+ride	骑	🚲	sight2
+white	白色	⚪	sight2
+all	所有		sight2
+am	是		sight2
+are	是		sight2
+at	在		sight2
+ate	吃了		sight2
+be	是		sight2
+but	但是		sight2
+came	来了		sight2
+did	做了		sight2
+do	做		sight2
+get	得到		sight2
+have	有		sight2
+he	他		sight2
+into	进入		sight2
+must	必须		sight2
+new	新的		sight2
+no	不		sight2
+now	现在		sight2
+on	在上面		sight2
+our	我们的		sight2
+out	出去		sight2
+ran	跑了		sight2
+saw	看见了		sight2
+say	说		sight2
+she	她		sight2
+so	所以		sight2
+that	那个		sight2
+there	那里		sight2
+they	他们		sight2
+this	这个（近处的）		sight2
+too	也		sight2
+under	在下面		sight2
+want	想要		sight2
+was	曾是		sight2
+well	好		sight2
+went	去了		sight2
+what	什么		sight2
+who	谁		sight2
+will	将要		sight2
+with	跟…一起		sight2
+ask	问	❓	sight3
+fly	飞	✈️	sight3
+give	给	🎁	sight3
+live	住	🏠	sight3
+old	老的	👴	sight3
+open	打开	📂	sight3
+round	圆的	⭕	sight3
+stop	停止	🛑	sight3
+thank	感谢	🙏	sight3
+think	想	💭	sight3
+walk	走路	🚶	sight3
+today	今天	📅	sight3
+together	一起	🤝	sight3
+warm	暖和	☀️	sight3
+after	之后		sight3
+again	再一次		sight3
+an	一个		sight3
+any	任何		sight3
+as	像		sight3
+by	在旁边		sight3
+could	可以		sight3
+every	每一个		sight3
+from	从		sight3
+going	正要去		sight3
+had	曾有		sight3
+has	有		sight3
+her	她的		sight3
+him	他		sight3
+his	他的		sight3
+how	怎样		sight3
+just	刚才		sight3
+know	知道		sight3
+let	让		sight3
+may	可以		sight3
+of	的		sight3
+once	曾经		sight3
+over	越过		sight3
+put	放		sight3
+some	一些		sight3
+take	拿走		sight3
+them	他们		sight3
+then	然后		sight3
+were	曾是		sight3
+when	什么时候		sight3
+try	试试		sight3
+myself	我自己		sight3
+only	只		sight3
+own	自己的		sight3
+better	更好		sight3
+bring	带来		sight3
+best	最好	🏆	sight4
+buy	买	🛒	sight4
+call	打电话	📞	sight4
+cold	冷的	🥶	sight4
+fast	快	💨	sight4
+first	第一	🥇	sight4
+five	五	5️⃣	sight4
+green	绿色	🟢	sight4
+read	阅读	📖	sight4
+right	正确	✅	sight4
+sing	唱歌	🎤	sight4
+sit	坐	🪑	sight4
+sleep	睡觉	😴	sight4
+wash	洗	🧼	sight4
+wish	希望	⭐	sight4
+write	写字	✍️	sight4
+always	总是		sight4
+around	周围		sight4
+because	因为		sight4
+been	曾经		sight4
+before	之前		sight4
+both	两者都		sight4
+does	做		sight4
+found	找到了		sight4
+gave	给了		sight4
+goes	去		sight4
+its	它的		sight4
+made	做了		sight4
+many	很多		sight4
+off	关闭		sight4
+or	或者		sight4
+pull	拉		sight4
+tell	告诉		sight4
+their	他们的		sight4
+these	这些		sight4
+those	那些		sight4
+yes	是的		sight4
+us	我们		sight4
+use	使用		sight4
+very	非常		sight4
+which	哪一个		sight4
+why	为什么		sight4
+work	工作		sight4
+would	将会		sight4
+your	你的		sight4
+about	关于		sight4
+done	完成了		sight4
+if	如果		sight4
+kind	善良		sight4
+long	长的		sight4
+cat	猫	🐱	animals
+dog	狗	🐶	animals
+pig	猪	🐷	animals
+cow	奶牛	🐮	animals
+fox	狐狸	🦊	animals
+bird	小鸟	🐦	animals
+fish	鱼	🐟	animals
+duck	鸭子	🦆	animals
+bear	熊	🐻	animals
+lion	狮子	🦁	animals
+tiger	老虎	🐯	animals
+horse	马	🐴	animals
+sheep	绵羊	🐑	animals
+goat	山羊	🐐	animals
+frog	青蛙	🐸	animals
+mouse	老鼠	🐭	animals
+rabbit	兔子	🐰	animals
+monkey	猴子	🐵	animals
+snake	蛇	🐍	animals
+bee	蜜蜂	🐝	animals
+ant	蚂蚁	🐜	animals
+owl	猫头鹰	🦉	animals
+wolf	狼	🐺	animals
+deer	鹿	🦌	animals
+panda	熊猫	🐼	animals
+koala	考拉	🐨	animals
+zebra	斑马	🦓	animals
+camel	骆驼	🐫	animals
+elephant	大象	🐘	animals
+giraffe	长颈鹿	🦒	animals
+hippo	河马	🦛	animals
+turtle	乌龟	🐢	animals
+whale	鲸鱼	🐳	animals
+shark	鲨鱼	🦈	animals
+dolphin	海豚	🐬	animals
+octopus	章鱼	🐙	animals
+crab	螃蟹	🦀	animals
+snail	蜗牛	🐌	animals
+butterfly	蝴蝶	🦋	animals
+spider	蜘蛛	🕷️	animals
+chicken	小鸡	🐔	animals
+rooster	公鸡	🐓	animals
+turkey	火鸡	🦃	animals
+penguin	企鹅	🐧	animals
+seal	海豹	🦭	animals
+squirrel	松鼠	🐿️	animals
+hedgehog	刺猬	🦔	animals
+bat	蝙蝠	🦇	animals
+peacock	孔雀	🦚	animals
+parrot	鹦鹉	🦜	animals
+apple	苹果	🍎	food
+banana	香蕉	🍌	food
+grape	葡萄	🍇	food
+mango	芒果	🥭	food
+melon	甜瓜	🍈	food
+lemon	柠檬	🍋	food
+cherry	樱桃	🍒	food
+peach	桃子	🍑	food
+pear	梨	🍐	food
+strawberry	草莓	🍓	food
+watermelon	西瓜	🍉	food
+pineapple	菠萝	🍍	food
+kiwi	猕猴桃	🥝	food
+coconut	椰子	🥥	food
+bread	面包	🍞	food
+cake	蛋糕	🎂	food
+cookie	饼干	🍪	food
+candy	糖果	🍬	food
+chocolate	巧克力	🍫	food
+milk	牛奶	🥛	food
+egg	鸡蛋	🥚	food
+cheese	奶酪	🧀	food
+rice	米饭	🍚	food
+noodle	面条	🍜	food
+soup	汤	🥣	food
+pizza	比萨	🍕	food
+burger	汉堡	🍔	food
+fries	薯条	🍟	food
+sandwich	三明治	🥪	food
+taco	墨西哥卷饼	🌮	food
+popcorn	爆米花	🍿	food
+honey	蜂蜜	🍯	food
+carrot	胡萝卜	🥕	food
+potato	土豆	🥔	food
+tomato	番茄	🍅	food
+corn	玉米	🌽	food
+onion	洋葱	🧅	food
+garlic	大蒜	🧄	food
+cucumber	黄瓜	🥒	food
+broccoli	西兰花	🥦	food
+mushroom	蘑菇	🍄	food
+pumpkin	南瓜	🎃	food
+peanut	花生	🥜	food
+juice	果汁	🧃	food
+tea	茶	🍵	food
+coffee	咖啡	☕	food
+donut	甜甜圈	🍩	food
+bacon	培根	🥓	food
+waffle	华夫饼	🧇	food
+pancake	薄煎饼	🥞	food
+orange	橙色	🟠	colors
+purple	紫色	🟣	colors
+pink	粉色	🩷	colors
+rainbow	彩虹	🌈	colors
+circle	圆形	⭕	colors
+square	正方形	⬜	colors
+triangle	三角形	🔺	colors
+star	星星	⭐	colors
+heart	心形	❤️	colors
+diamond	菱形	💎	colors
+gold	金色	🥇	colors
+silver	银色	🥈	colors
+bronze	古铜色	🥉	colors
+lime	青柠色	🟢	colors
+arrow	箭头	➡️	colors
+cross	十字	➕	colors
+button	扣子	🔘	colors
+bow	蝴蝶结	🎀	colors
+crown	皇冠	👑	colors
+sparkle	闪闪发光	✨	colors
+gem	宝石		colors
+oval	椭圆形		colors
+rectangle	长方形		colors
+hexagon	六边形		colors
+pentagon	五边形		colors
+cube	正方体		colors
+cone	圆锥形		colors
+sphere	球体		colors
+cylinder	圆柱体		colors
+spiral	螺旋形		colors
+dot	圆点		colors
+line	线		colors
+curve	曲线		colors
+corner	角落		colors
+edge	边缘		colors
+pattern	图案		colors
+stripe	条纹		colors
+plaid	格子纹		colors
+dark	深色		colors
+light	浅色		colors
+bright	明亮		colors
+pale	淡色		colors
+shiny	闪亮		colors
+dull	暗淡		colors
+colorful	多彩		colors
+plain	纯色		colors
+shade	色调		colors
+spot	斑点		colors
+zigzag	之字形		colors
+flat	平的		colors
+six	六	6️⃣	numbers
+seven	七	7️⃣	numbers
+eight	八	8️⃣	numbers
+nine	九	9️⃣	numbers
+ten	十	🔟	numbers
+zero	零	0️⃣	numbers
+hundred	一百	💯	numbers
+clock	钟	🕐	numbers
+watch	手表	⌚	numbers
+calendar	日历	📅	numbers
+alarm	闹钟	⏰	numbers
+hourglass	沙漏	⏳	numbers
+birthday	生日	🎉	numbers
+sunrise	日出	🌅	numbers
+sunset	日落	🌇	numbers
+midnight	半夜	🌃	numbers
+eleven	十一		numbers
+twelve	十二		numbers
+thirteen	十三		numbers
+fourteen	十四		numbers
+fifteen	十五		numbers
+sixteen	十六		numbers
+seventeen	十七		numbers
+eighteen	十八		numbers
+nineteen	十九		numbers
+twenty	二十		numbers
+thirty	三十		numbers
+forty	四十		numbers
+fifty	五十		numbers
+sixty	六十		numbers
+second	秒		numbers
+minute	分钟		numbers
+hour	小时		numbers
+day	天		numbers
+week	星期		numbers
+month	月		numbers
+year	年		numbers
+morning	早上		numbers
+afternoon	下午		numbers
+evening	傍晚		numbers
+night	晚上		numbers
+noon	中午		numbers
+tomorrow	明天		numbers
+yesterday	昨天		numbers
+tonight	今晚		numbers
+weekend	周末		numbers
+holiday	假期		numbers
+season	季节		numbers
+pair	一对		numbers
+half	一半		numbers
+eye	眼睛	👁️	body
+ear	耳朵	👂	body
+nose	鼻子	👃	body
+mouth	嘴巴	👄	body
+hand	手	✋	body
+foot	脚	🦶	body
+leg	腿	🦵	body
+tooth	牙齿	🦷	body
+tongue	舌头	👅	body
+brain	大脑	🧠	body
+family	家庭	👪	body
+mom	妈妈	👩	body
+dad	爸爸	👨	body
+baby	宝宝	👶	body
+boy	男孩	👦	body
+girl	女孩	👧	body
+grandma	奶奶	👵	body
+grandpa	爷爷	👴	body
+kid	小朋友	🧒	body
+friend	朋友	🧑‍🤝‍🧑	body
+arm	胳膊		body
+face	脸		body
+hair	头发		body
+chin	下巴		body
+cheek	脸颊		body
+elbow	手肘		body
+wrist	手腕		body
+ankle	脚踝		body
+shoulder	肩膀		body
+back	背部		body
+chest	胸部		body
+waist	腰		body
+neck	脖子		body
+knee	膝盖		body
+thumb	大拇指		body
+finger	手指		body
+toe	脚趾		body
+skin	皮肤		body
+bone	骨头		body
+muscle	肌肉		body
+sister	姐妹		body
+brother	兄弟		body
+uncle	叔叔		body
+aunt	阿姨		body
+twin	双胞胎		body
+tummy	肚子		body
+nail	指甲		body
+husband	丈夫		body
+wife	妻子		body
+parent	父母		body
+bed	床	🛏️	home
+sofa	沙发	🛋️	home
+chair	椅子	🪑	home
+door	门	🚪	home
+window	窗户	🪟	home
+lamp	台灯	💡	home
+tv	电视	📺	home
+phone	电话	📱	home
+key	钥匙	🔑	home
+mirror	镜子	🪞	home
+shirt	衬衫	👕	home
+pants	裤子	👖	home
+shoes	鞋子	👟	home
+hat	帽子	🧢	home
+socks	袜子	🧦	home
+dress	连衣裙	👗	home
+coat	外套	🧥	home
+scarf	围巾	🧣	home
+gloves	手套	🧤	home
+boots	靴子	👢	home
+umbrella	雨伞	☂️	home
+soap	肥皂	🧼	home
+broom	扫把	🧹	home
+bucket	水桶	🪣	home
+box	箱子	📦	home
+cup	杯子	☕	home
+plate	盘子	🍽️	home
+bowl	碗	🥣	home
+spoon	勺子	🥄	home
+fork	叉子	🍴	home
+knife	刀	🔪	home
+roof	屋顶		home
+wall	墙		home
+floor	地板		home
+ceiling	天花板		home
+stairs	楼梯		home
+kitchen	厨房		home
+bedroom	卧室		home
+bathroom	浴室		home
+garden	花园		home
+fence	篱笆		home
+curtain	窗帘		home
+carpet	地毯		home
+shelf	架子		home
+drawer	抽屉		home
+closet	衣柜		home
+blanket	毯子		home
+pillow	枕头		home
+towel	毛巾		home
+sheet	床单		home
+book	书	📚	school
+pencil	铅笔	✏️	school
+pen	钢笔	🖊️	school
+ruler	尺子	📏	school
+backpack	书包	🎒	school
+scissors	剪刀	✂️	school
+crayon	蜡笔	🖍️	school
+paint	颜料	🎨	school
+paper	纸	📄	school
+notebook	笔记本	📓	school
+bell	铃铛	🔔	school
+flag	旗子	🚩	school
+globe	地球仪	🌍	school
+computer	电脑	💻	school
+keyboard	键盘	⌨️	school
+calculator	计算器	🧮	school
+map	地图	🗺️	school
+trophy	奖杯	🏆	school
+medal	奖牌	🎖️	school
+lunchbox	饭盒	🍱	school
+teacher	老师		school
+student	学生		school
+class	班级		school
+lesson	课程		school
+homework	作业		school
+test	测验		school
+exam	考试		school
+grade	年级		school
+subject	科目		school
+math	数学		school
+science	科学		school
+history	历史		school
+art	美术		school
+music	音乐		school
+gym	体育馆		school
+library	图书馆		school
+playground	操场		school
+principal	校长		school
+classroom	教室		school
+desk	书桌		school
+chalk	粉笔		school
+board	黑板		school
+eraser	橡皮擦		school
+glue	胶水		school
+tape	胶带		school
+stapler	订书机		school
+folder	文件夹		school
+binder	活页夹		school
+marker	记号笔		school
+quiz	小测验		school
+sun	太阳	☀️	nature
+moon	月亮	🌙	nature
+cloud	云	☁️	nature
+rain	雨	🌧️	nature
+snow	雪	❄️	nature
+wind	风	💨	nature
+tree	树	🌳	nature
+flower	花	🌸	nature
+leaf	叶子	🍃	nature
+mountain	山	⛰️	nature
+ocean	海洋	🌊	nature
+storm	暴风雨	⛈️	nature
+lightning	闪电	⚡	nature
+fog	雾	🌫️	nature
+ice	冰	🧊	nature
+snowman	雪人	⛄	nature
+volcano	火山	🌋	nature
+island	岛屿	🏝️	nature
+desert	沙漠	🏜️	nature
+forest	森林	🌲	nature
+beach	海滩	🏖️	nature
+rock	石头	🪨	nature
+autumn	秋天	🍂	nature
+sky	天空		nature
+river	河流		nature
+lake	湖泊		nature
+land	陆地		nature
+soil	泥土		nature
+seed	种子		nature
+root	根		nature
+branch	树枝		nature
+petal	花瓣		nature
+thunder	雷声		nature
+breeze	微风		nature
+drizzle	细雨		nature
+humid	潮湿		nature
+dry	干燥		nature
+wet	湿的		nature
+cool	凉爽		nature
+spring	春天		nature
+summer	夏天		nature
+winter	冬天		nature
+weather	天气		nature
+climate	气候		nature
+nature	大自然		nature
+earth	地球		nature
+planet	星球		nature
+valley	山谷		nature
+cave	山洞		nature
+cliff	悬崖		nature
+car	汽车	🚗	transport
+bus	公交车	🚌	transport
+train	火车	🚆	transport
+bike	自行车	🚲	transport
+plane	飞机	✈️	transport
+boat	小船	⛵	transport
+ship	大船	🚢	transport
+truck	卡车	🚚	transport
+taxi	出租车	🚕	transport
+motorcycle	摩托车	🏍️	transport
+helicopter	直升机	🚁	transport
+rocket	火箭	🚀	transport
+subway	地铁	🚇	transport
+tram	有轨电车	🚋	transport
+ambulance	救护车	🚑	transport
+tractor	拖拉机	🚜	transport
+scooter	滑板车	🛴	transport
+bridge	桥	🌉	transport
+ferry	渡轮	⛴️	transport
+canoe	独木舟	🛶	transport
+skateboard	滑板	🛹	transport
+sled	雪橇	🛷	transport
+balloon	热气球	🎈	transport
+crane	起重机	🏗️	transport
+van	面包车	🚐	transport
+road	马路		transport
+street	街道		transport
+highway	高速公路		transport
+traffic	交通		transport
+wheel	轮子		transport
+engine	发动机		transport
+fuel	燃料		transport
+gas	汽油		transport
+ticket	票		transport
+station	车站		transport
+airport	机场		transport
+harbor	港口		transport
+dock	码头		transport
+pilot	飞行员		transport
+driver	司机		transport
+passenger	乘客		transport
+luggage	行李		transport
+journey	旅程		transport
+travel	旅行		transport
+speed	速度		transport
+brake	刹车		transport
+steering	方向盘		transport
+seatbelt	安全带		transport
+license	驾照		transport
+route	路线		transport
+ball	球	⚽	play
+kite	风筝	🪁	play
+toy	玩具	🧸	play
+puzzle	拼图	🧩	play
+blocks	积木	🧱	play
+game	游戏	🎮	play
+robot	机器人	🤖	play
+drum	鼓	🥁	play
+guitar	吉他	🎸	play
+piano	钢琴	🎹	play
+baseball	棒球	⚾	play
+basketball	篮球	🏀	play
+football	橄榄球	🏈	play
+tennis	网球	🎾	play
+golf	高尔夫	⛳	play
+swim	游泳	🏊	play
+skate	溜冰	⛸️	play
+ski	滑雪	🎿	play
+bowling	保龄球	🎳	play
+dart	飞镖	🎯	play
+chess	国际象棋	♟️	play
+cards	纸牌	🃏	play
+yoyo	悠悠球	🪀	play
+frisbee	飞盘	🥏	play
+sport	运动		play
+team	队伍		play
+player	选手		play
+score	得分		play
+win	赢		play
+lose	输		play
+race	比赛		play
+catch	接住		play
+throw	扔		play
+kick	踢		play
+hit	打		play
+fun	好玩		play
+hobby	爱好		play
+hide	躲藏		play
+seek	寻找		play
+tag	捉人游戏		play
+rule	规则		play
+turn	轮流		play
+goal	目标		play
+point	分数		play
+champion	冠军		play
+coach	教练		play
+practice	练习		play
+stadium	体育场		play
+referee	裁判		play
+contest	比赛		play
+talk	说话	💬	verbs
+dance	跳舞	💃	verbs
+climb	爬	🧗	verbs
+cook	做饭	🍳	verbs
+laugh	大笑	😂	verbs
+cry	哭	😢	verbs
+smile	微笑	😊	verbs
+shout	大喊	📢	verbs
+whisper	悄悄说	🤫	verbs
+wave	挥手	👋	verbs
+hug	拥抱	🤗	verbs
+kiss	亲吻	💋	verbs
+clap	拍手	👏	verbs
+yawn	打哈欠	🥱	verbs
+sneeze	打喷嚏	🤧	verbs
+bake	烘焙	🥧	verbs
+pour	倒	🫗	verbs
+wipe	擦	🧽	verbs
+dig	挖	⛏️	verbs
+plant	种植	🌱	verbs
+teach	教	👩‍🏫	verbs
+count	数数	🔢	verbs
+build	搭建	🧱	verbs
+skip	蹦跳		verbs
+hop	单脚跳		verbs
+spin	转圈		verbs
+roll	滚动		verbs
+slide	滑		verbs
+crawl	爬行		verbs
+lift	举起		verbs
+drop	掉落		verbs
+pick	挑选		verbs
+wear	穿		verbs
+brush	刷		verbs
+mix	搅拌		verbs
+stir	搅拌		verbs
+fold	折叠		verbs
+break	打破		verbs
+fix	修理		verbs
+close	关上		verbs
+shake	摇晃		verbs
+stretch	伸展		verbs
+stand	站立		verbs
+rest	休息		verbs
+wake	醒来		verbs
+dream	做梦		verbs
+share	分享		verbs
+learn	学习		verbs
+explain	解释		verbs
+guess	猜		verbs
+happy	开心	😊	feelings
+sad	难过	😢	feelings
+angry	生气	😠	feelings
+scared	害怕	😨	feelings
+excited	兴奋	🤩	feelings
+tired	累	😴	feelings
+proud	骄傲	😌	feelings
+shy	害羞	😳	feelings
+brave	勇敢	💪	feelings
+nervous	紧张	😬	feelings
+worried	担心	😟	feelings
+surprised	惊讶	😲	feelings
+confused	困惑	😕	feelings
+bored	无聊	😑	feelings
+lonely	孤单	😔	feelings
+jealous	嫉妒	😒	feelings
+silly	傻乎乎	🤪	feelings
+hungry	饥饿	🤤	feelings
+thirsty	口渴	🥤	feelings
+sick	生病	🤒	feelings
+hurt	受伤	🤕	feelings
+joyful	喜悦	😄	feelings
+cheerful	开朗	😃	feelings
+frightened	惊恐	😱	feelings
+disappointed	失望	😞	feelings
+frustrated	沮丧	😤	feelings
+playful	爱玩	😜	feelings
+gentle	温柔	🕊️	feelings
+mad	发火	😡	feelings
+glad	高兴	😀	feelings
+upset	不开心	😥	feelings
+yucky	恶心	🤢	feelings
+great	感觉很棒	🌟	feelings
+fine	还好	🙂	feelings
+calm	平静		feelings
+curious	好奇		feelings
+safe	安全		feelings
+comfortable	舒服		feelings
+anxious	焦虑		feelings
+relaxed	放松		feelings
+delighted	愉快		feelings
+peaceful	安宁		feelings
+miserable	很难受		feelings
+grumpy	爱发脾气		feelings
+cranky	闹脾气		feelings
+friendly	友好		feelings
+patient	有耐心		feelings
+confident	自信		feelings
+thrilled	激动		feelings
+love	喜爱		feelings

@@ -22,7 +22,7 @@
 - **文件规模**：单文件不超过 400 行。`js/data/*.js` 生成产物豁免。
 - **命名**：变量与函数 `camelCase`；布尔量以 `is`/`has`/`should`/`can` 开头；常量 `UPPER_SNAKE_CASE`；命名空间对象 `PascalCase`。
 - **UMD 模板**：`js/core/*.js` 一律使用 Task 1 建立的 UMD 包装模板，不得偏离。
-- **测试命令**：`node --test tests/`。覆盖率：`node --test --experimental-test-coverage tests/`。`js/core/` 行覆盖目标 ≥ 80%。
+- **测试命令**：`node --test`。覆盖率：`node --test --experimental-test-coverage`。`js/core/` 行覆盖目标 ≥ 80%。
 - **不惩罚原则**：任何情况下打错都不得前进、不得扣分、不得跳过、不得播放刺耳音效。这条约束优先于其它一切交互设计。
 - **降级不中断**：任何能力探测失败（TTS / AudioContext / localStorage）都只能静默降级，禁止弹出技术性错误信息或阻塞练习流程。
 - **配色与动效**：一律引用 `css/tokens.css` 中的 CSS 变量，禁止在组件样式里硬编码色值或时长。
@@ -710,13 +710,16 @@ test('抽取不重复', () => {
   assert.strictEqual(new Set(picked.map((x) => x.id)).size, 3);
 });
 
-test('错题在加权抽取中优先于已掌握条目', () => {
+test('错题标记的权重优先于盒号', () => {
+  // 五个条目盒号全部相同，只有 e 带错题标记 —— 必须如此才能隔离出
+  // 「m 优先于 b」这一个维度。若让 e 同时占据更低的盒号，即使删掉
+  // weightOf 里的 m 判断，e 仍会因盒号权重更高而被高频抽中，测试失去判别力。
   const map = {
     a: { b: 2, s: 9, c: 9, k: 9, m: false, t: 0 },
     b: { b: 2, s: 9, c: 9, k: 9, m: false, t: 0 },
     c: { b: 2, s: 9, c: 9, k: 9, m: false, t: 0 },
     d: { b: 2, s: 9, c: 9, k: 9, m: false, t: 0 },
-    e: { b: 0, s: 1, c: 0, k: 0, m: true, t: 0 }
+    e: { b: 2, s: 9, c: 9, k: 9, m: true, t: 0 }
   };
   let hitCount = 0;
   for (let seed = 0; seed < 100; seed += 1) {
@@ -826,7 +829,7 @@ Expected: FAIL —— `Cannot find module '../js/core/mastery.js'`
 node --test tests/mastery.test.js
 ```
 
-Expected: PASS，13 项测试全绿
+Expected: PASS，18 项测试全绿
 
 - [ ] **Step 5: 提交**
 
@@ -950,9 +953,19 @@ test('小写题目大小写不敏感', () => {
 });
 
 test('大写题目要求真的按出大写，小写不算对', () => {
-  const upper = [{ id: 'key:A', keys: 'A', item: {} }];
+  // keys 必须至少两个字符：单字符题目按对会直接触发 session-done 而非 hit。
+  const upper = [{ id: 'key:AB', keys: 'AB', item: {} }];
   assert.strictEqual(Session.pressKey(Session.create(upper, 0), 'a', 1).event, 'miss');
   assert.strictEqual(Session.pressKey(Session.create(upper, 0), 'A', 1).event, 'hit');
+});
+
+test('finishedAt 只在整场结束时写入', () => {
+  let s = Session.create(Q, 0);
+  s = typeAll(s, 'as').state;
+  assert.strictEqual(s.finishedAt, undefined, 'word-done 时不应写入 finishedAt');
+  s = typeAll(s, 'df', 100).state;
+  assert.strictEqual(s.isDone, true);
+  assert.strictEqual(s.finishedAt, 101);
 });
 
 test('大写题目打错同样不前进', () => {
@@ -1168,11 +1181,12 @@ Expected: FAIL —— `Cannot find module '../js/core/session.js'`
     });
     const nextIndex = state.index + 1;
     const isDone = nextIndex >= state.questions.length;
+    const next = { ...base, index: nextIndex, typed: '', results, isDone };
+    // finishedAt 只在整场结束时写入。若每题都写，结算屏用它算速度会拿到
+    // 「最后一题开始前」的中间态时间戳，算出偏小的耗时、偏高的速度。
+    if (isDone) { next.finishedAt = now; }
 
-    return {
-      state: { ...base, index: nextIndex, typed: '', results, isDone, finishedAt: now },
-      event: isDone ? 'session-done' : 'word-done'
-    };
+    return { state: next, event: isDone ? 'session-done' : 'word-done' };
   }
 
   function accuracy(state) {
@@ -1206,7 +1220,7 @@ Expected: PASS，22 项测试全绿
 - [ ] **Step 5: 全量回归并提交**
 
 ```bash
-node --test tests/
+node --test
 git add js/core/session.js tests/session.test.js
 git commit -m "feat: 添加关卡状态机与按键判定"
 ```
@@ -1324,8 +1338,39 @@ test('所有关卡 id 唯一', () => {
 });
 
 test('所有关卡题池非空', () => {
-  const all = Levels.buildEnglish(EN_KEYS, EN_WORDS);
-  assert.ok(all.every((l) => l.pool.length > 0));
+  const en = Levels.buildEnglish(EN_KEYS, EN_WORDS);
+  const zh = Levels.buildChinese(ZH_PINYIN, ZH_CHARS, ZH_WORDS);
+  assert.ok(en.every((l) => l.pool.length > 0));
+  assert.ok(zh.every((l) => l.pool.length > 0));
+});
+
+test('关卡顺序与词库数组顺序无关', () => {
+  const forward = Levels.buildEnglish(EN_KEYS, EN_WORDS).map((l) => l.id);
+  const reversed = Levels.buildEnglish(EN_KEYS, EN_WORDS.slice().reverse()).map((l) => l.id);
+  assert.deepStrictEqual(reversed, forward);
+});
+
+test('同一主题内难度按 1→2→3 升序', () => {
+  const ids = Levels.buildEnglish(EN_KEYS, EN_WORDS)
+    .filter((l) => l.id.indexOf('en.words.animals.') === 0)
+    .map((l) => l.id);
+  assert.deepStrictEqual(ids, ['en.words.animals.1', 'en.words.animals.2']);
+});
+
+test('主题不在元数据表中的词条被跳过，不影响其它关卡', () => {
+  const withOrphan = EN_WORDS.concat({ w: 'zzz', z: '?', e: '', t: 'nosuchtheme', d: 1 });
+  const ids = Levels.buildEnglish(EN_KEYS, withOrphan).map((l) => l.id);
+  assert.ok(!ids.some((id) => id.indexOf('nosuchtheme') >= 0));
+  assert.ok(ids.includes('en.words.animals.1'));
+});
+
+test('第三关及更后的关卡遵守链式解锁', () => {
+  const levels = Levels.buildEnglish(EN_KEYS, EN_WORDS);
+  assert.strictEqual(Levels.isUnlocked(levels[2], {}), false);
+  const onlyFirst = { [levels[0].id]: { best: 1 } };
+  assert.strictEqual(Levels.isUnlocked(levels[2], onlyFirst), false);
+  const firstTwo = { ...onlyFirst, [levels[1].id]: { best: 2 } };
+  assert.strictEqual(Levels.isUnlocked(levels[2], firstTwo), true);
 });
 
 test('首关恒解锁', () => {
@@ -1415,40 +1460,51 @@ Expected: FAIL —— `Cannot find module '../js/core/levels.js'`
     return table[theme] || { title: theme, icon: '🌿' };
   }
 
-  function groupByThemeAndDifficulty(items) {
-    return items.reduce((acc, item) => {
-      const key = item.t + '.' + item.d;
-      if (!acc[key]) { acc[key] = { theme: item.t, difficulty: item.d, items: [] }; }
-      acc[key].items.push(item);
-      return acc;
-    }, Object.create(null));
-  }
+  const DIFFICULTIES = [1, 2, 3];
 
+  // 关卡顺序必须由代码里的元数据表决定，绝不能来自词库数组的出现顺序 ——
+  // 人工撰写的语料无法保证按主题+难度排列，一旦顺序随数据浮动，
+  // linkOrder 生成的解锁链就会乱，可能让「挑战」难度先于「入门」解锁。
   function wordLevels(items, track, stage, metaTable) {
-    const groups = groupByThemeAndDifficulty(items);
-    return Object.keys(groups).map((key) => {
-      const group = groups[key];
-      const meta = themeMeta(metaTable, group.theme);
-      return {
-        id: track + '.' + stage + '.' + group.theme + '.' + group.difficulty,
-        track,
-        stage,
-        title: meta.title + ' · ' + (DIFFICULTY_LABEL[group.difficulty] || group.difficulty),
-        icon: meta.icon,
-        pool: group.items.slice()
-      };
+    const themes = Object.keys(metaTable);
+    const orphans = items
+      .map((item) => item.t)
+      .filter((theme) => themes.indexOf(theme) < 0);
+    if (orphans.length) {
+      // 开发期诊断：主题 key 写错会让词条被静默丢弃，这里让它显形。
+      console.warn('[levels] 词条主题不在元数据表中，已跳过：', [...new Set(orphans)].join(', '));
+    }
+
+    const levels = [];
+    themes.forEach((theme) => {
+      DIFFICULTIES.forEach((difficulty) => {
+        const pool = items.filter((item) => item.t === theme && item.d === difficulty);
+        if (!pool.length) { return; }
+        const meta = themeMeta(metaTable, theme);
+        levels.push({
+          id: track + '.' + stage + '.' + theme + '.' + difficulty,
+          track,
+          stage,
+          title: meta.title + ' · ' + (DIFFICULTY_LABEL[difficulty] || difficulty),
+          icon: meta.icon,
+          pool
+        });
+      });
     });
+    return levels;
   }
 
   function buildEnglish(enKeys, enWords) {
-    const keyLevels = enKeys.map((drill) => ({
-      id: 'en.keys.' + drill.id,
-      track: 'en',
-      stage: 'keys',
-      title: drill.title,
-      icon: '⌨️',
-      pool: [...drill.chars].map((ch) => ({ s: ch }))
-    }));
+    const keyLevels = enKeys
+      .map((drill) => ({
+        id: 'en.keys.' + drill.id,
+        track: 'en',
+        stage: 'keys',
+        title: drill.title,
+        icon: '⌨️',
+        pool: [...drill.chars].map((ch) => ({ s: ch }))
+      }))
+      .filter((level) => level.pool.length > 0);
     return keyLevels.concat(wordLevels(enWords, 'en', 'words', EN_THEME_META));
   }
 
@@ -1502,12 +1558,12 @@ Expected: FAIL —— `Cannot find module '../js/core/levels.js'`
 node --test tests/levels.test.js
 ```
 
-Expected: PASS，13 项测试全绿
+Expected: PASS，18 项测试全绿
 
 - [ ] **Step 5: 全量回归并提交**
 
 ```bash
-node --test tests/
+node --test
 git add js/core/levels.js tests/levels.test.js
 git commit -m "feat: 添加关卡装配与解锁判定"
 ```
@@ -1566,6 +1622,7 @@ hanzipy>=0.4
     ./.venv/bin/python tools/gen_data.py
 """
 import csv
+import unicodedata
 import json
 import pathlib
 import sys
@@ -1738,26 +1795,32 @@ git commit -m "feat: 添加语料生成管线与 800 条英文词库"
 
 **关键点：`p`（带声调拼音）与 `k`（键盘形式）全部由 pypinyin 生成，绝不手写。**
 
-难度判定：单字按拼音键盘长度（≤3 → 1，4–5 → 2，6+ → 3）；词语按汉字数（2 字 → 2，3 字及以上 → 3）。
+难度判定：单字按拼音键盘长度（**≤2 → 1，3–4 → 2，5+ → 3**）；词语按汉字数（2 字 → 2，3 字及以上 → 3）。
+
+> **为什么第 3 档门槛是 5 而不是 6：** 拼音键长 6 以上的常用汉字总共只有约 14 个，且全部来自 `zhuang` / `chuang` / `shuang` 音节族（双 窗 床 装 撞 壮 妆 庄 桩 状 闯 创 霜 爽）。若用 6 做门槛，14 个主题各需一个才能凑满三档，必然逼着往主题里塞语义无关的字（fruit 塞「撞」、time 塞「床」）。改用 5 之后每个主题都有语义贴切的候选（things 有窗钟箱船墙、animals 有象熊虫、body 有胸掌、food 有蒸香凉）。
+>
+> **同时不要求每个主题都凑满三档。** `js/core/levels.js` 会自动跳过空组合，某主题只有两档就只产出两个关卡 —— 这比硬塞凑数字更诚实。
+
+**pypinyin 不是万能的，需要一个受控的覆盖表。** 实测它自身存在不一致：`油炸 → yóuzhá`（正确）但 `炸鸡 → zhàjī`（错误，应为 `zhájī`，`zhà` 是「爆炸」的读音）。原因是短语词典收了「油炸」没收「炸鸡」，后者回退到单字默认读音。因此脚本须提供 `PINYIN_OVERRIDES`，并**自检每条覆盖是否仍然必要**（若某条覆盖的值与 pypinyin 输出相同，说明它已失效或一开始就写错了，应报错 exit）——否则覆盖表会随 pypinyin 升级腐坏成一堆无效条目。
 
 **主题配额：**
 
 | | 主题 key | 单字数 | 词语数 |
 |---|---|---|---|
 | 身体 | `body` | 50 | 55 |
-| 家人 | `family` | 40 | 55 |
-| 动物 | `animals` | 60 | 60 |
+| 家人 | `family` | 30 | 55 |
+| 动物 | `animals` | 72 | 60 |
 | 植物 | `plants` | 45 | 55 |
 | 自然 | `nature` | 60 | 60 |
-| 数字 | `numbers` | 40 | 50 |
-| 方位 | `position` | 40 | 50 |
-| 动作 | `verbs` | 80 | 70 |
-| 颜色 | `colors` | 30 | 45 |
-| 器物 | `things` | 70 | 70 |
+| 数字 | `numbers` | 30 | 50 |
+| 方位 | `position` | 32 | 50 |
+| 动作 | `verbs` | 92 | 70 |
+| 颜色 | `colors` | 22 | 45 |
+| 器物 | `things` | 82 | 70 |
 | 时间 | `time` | 45 | 55 |
 | 果蔬 | `fruit` | 45 | 55 |
 | 食物 | `food` | 45 | 60 |
-| 学校 | `school` | 50 | 65 |
+| 学校 | `school` | 50 | 60 |
 | **合计** | | **700** | **800** |
 
 - [ ] **Step 1: 扩展生成脚本**
@@ -1785,17 +1848,61 @@ def read_themed_lines(path: pathlib.Path) -> list:
     return rows
 
 
-def build_chinese(path: pathlib.Path, expect: int, is_word: bool) -> list:
+ZH_THEMES = (
+    "body", "family", "animals", "plants", "nature", "numbers", "position",
+    "verbs", "colors", "things", "time", "fruit", "food", "school",
+)
+
+# 每主题精确配额。脚本必须逐主题校验 —— 只校验总数的话，把某行主题名
+# 打错、或在两个主题间挪错条目，只要总数不变就会静默通过，而 levels.js
+# 的孤儿告警只是软警告不会中断。
+# 单字配额按「汉语里儿童适龄单字的实际容量」定，不是平均分配。
+# colors 只有 22：孩子认识的颜色字（红黄蓝绿白黑紫灰橙粉青棕 +
+# 色彩亮暗深浅淡浓艳斑纹）总共就这么多，配额一旦超过容量就只能塞
+# 绑定语素（朱/褐/耀/炫）。family / numbers / position 同理。
+# animals / things / verbs 的适龄单字远远富余，多出来的额度放这里。
+ZH_CHAR_QUOTA = {
+    "body": 50, "family": 30, "animals": 72, "plants": 45, "nature": 60,
+    "numbers": 30, "position": 32, "verbs": 92, "colors": 22, "things": 82,
+    "time": 45, "fruit": 45, "food": 45, "school": 50,
+}
+ZH_WORD_QUOTA = {
+    "body": 55, "family": 55, "animals": 60, "plants": 55, "nature": 60,
+    "numbers": 50, "position": 50, "verbs": 70, "colors": 45, "things": 70,
+    "time": 55, "fruit": 55, "food": 60, "school": 60,
+}
+
+
+def check_quota(name: str, rows: list, quota: dict) -> None:
+    counted = {}
+    for row in rows:
+        counted[row["t"]] = counted.get(row["t"], 0) + 1
+    for theme in quota:
+        actual = counted.get(theme, 0)
+        if actual != quota[theme]:
+            sys.exit(f"{name} 主题 {theme!r} 应为 {quota[theme]} 条，实际 {actual} 条")
+    total = sum(quota.values())
+    if len(rows) != total:
+        sys.exit(f"{name} 合计应为 {total} 条，实际 {len(rows)} 条")
+
+
+def build_chinese(path: pathlib.Path, quota: dict, is_word: bool) -> list:
     from pypinyin import pinyin, lazy_pinyin, Style
 
     rows = []
     seen = set()
     for theme, text, emoji, lineno in read_themed_lines(path):
+        if theme not in ZH_THEMES:
+            sys.exit(f"{path.name} 第 {lineno} 行主题非法: {theme!r}（合法值见 ZH_THEMES）")
         if text in seen:
             sys.exit(f"{path.name} 第 {lineno} 行条目重复: {text!r}")
         seen.add(text)
 
-        toned = "".join(x[0] for x in pinyin(text, style=Style.TONE))
+        # 强制 NFC 预组合：js/core/pinyin.js 的 TONE_MAP 键是预组合字符，
+        # 若拼音以 NFD（基字符 + 组合声调符）形式落盘，声调将无法剥离。
+        toned = unicodedata.normalize(
+            "NFC", "".join(x[0] for x in pinyin(text, style=Style.TONE))
+        )
         keys = "".join(lazy_pinyin(text, v_to_u=False))
         if not keys.isascii() or not keys.isalpha():
             sys.exit(f"{path.name} 第 {lineno} 行拼音含非法字符: {text!r} -> {keys!r}")
@@ -1803,12 +1910,14 @@ def build_chinese(path: pathlib.Path, expect: int, is_word: bool) -> list:
         if is_word:
             difficulty = 2 if len(text) <= 2 else 3
         else:
-            difficulty = 1 if len(keys) <= 3 else (2 if len(keys) <= 5 else 3)
+            # 门槛取 2/4 而非 3/5：拼音键长 6+ 的常用汉字只有约 14 个且全部
+            # 来自 zhuang/chuang/shuang 音节族，用 6 做第 3 档门槛会逼着每个
+            # 主题塞入语义无关的字。
+            difficulty = 1 if len(keys) <= 2 else (2 if len(keys) <= 4 else 3)
 
         rows.append({"h": text, "p": toned, "k": keys, "e": emoji, "t": theme, "d": difficulty})
 
-    if len(rows) != expect:
-        sys.exit(f"{path.name} 应为 {expect} 条，实际 {len(rows)} 条")
+    check_quota(path.name, rows, quota)
     return rows
 
 
@@ -1853,10 +1962,10 @@ def main() -> None:
     emit("zh-pinyin.js", "zhPinyin", build_pinyin_basics())
 
     print("生成中文单字…")
-    emit("zh-chars.js", "zhChars", build_chinese(CORPUS / "zh-chars.txt", 700, is_word=False))
+    emit("zh-chars.js", "zhChars", build_chinese(CORPUS / "zh-chars.txt", ZH_CHAR_QUOTA, is_word=False))
 
     print("生成中文词语…")
-    emit("zh-words.js", "zhWords", build_chinese(CORPUS / "zh-words.txt", 800, is_word=True))
+    emit("zh-words.js", "zhWords", build_chinese(CORPUS / "zh-words.txt", ZH_WORD_QUOTA, is_word=True))
 
     print("完成。")
 ```
@@ -2074,11 +2183,14 @@ window.FT.Data.enKeys = [
   { id: 'bottom-row', title: '下排字母',    chars: 'zxcvbnm' },
   { id: 'all-letters', title: '全部字母',   chars: 'abcdefghijklmnopqrstuvwxyz' },
   { id: 'shift-caps', title: '大写字母',    chars: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ' },
-  { id: 'punctuation', title: '常用标点',   chars: ",.?!'" }
+  { id: 'punctuation', title: '常用标点',   chars: ",.;'/" }
 ];
 ```
 
-说明：Task 5 的 `pressKey` 只对期望值为 `A–Z` 的题目区分大小写，因此大写关能正确要求按出大写，其余关卡保持大小写不敏感。`?` `!` 需按 Shift 组合键，浏览器给出的 `event.key` 已是 `?` / `!` 本身，长度为 1，可直接判定。
+两点说明：
+
+- Task 5 的 `pressKey` 只对期望值为 `A–Z` 的题目区分大小写，因此大写关能正确要求按出大写，其余关卡保持大小写不敏感。
+- **标点关只收录可直接敲出的字符 `,.;'/`，不收 `?` `!`。** 后两者是 Shift 组合键，虚拟键盘上没有对应键节点，`FT.Fingers.forKey` 也查不到手指归属（`fingers.js` 登记的是物理键面字符，这是正确建模）。结果是孩子打到这类题时屏幕键盘不会有键亮起、指法提示栏为空 —— 而屏幕键盘加指法提示正是给 6 岁儿童的核心脚手架。Shift 组合键对这个年龄段本身也过早。选定的五个字符全部在虚拟键盘上有键位、且都能查到手指（`,`→右手中指，`.`→右手无名指，`;` `'` `/`→右手小指）。
 
 - [ ] **Step 2: 验证键位关能被关卡模块正确装配**
 
@@ -2257,9 +2369,11 @@ git commit -m "feat: 添加字频覆盖校验脚本与英文键位关数据"
   --f-r-pinky: #F48FB1;
   --f-thumb: #A8C296;
 
-  /* 字体 */
-  --font-round: ui-rounded, "SF Pro Rounded", "Avenir Next Rounded",
-                "Yuanti SC", "圆体-简", "Hiragino Maru Gothic ProN",
+  /* 字体。栈首绝不能放 ui-rounded / SF Pro Rounded / Avenir Next Rounded ——
+     Chrome 把 ui-rounded 当作合法 generic family 解析到默认字体（该字体覆盖
+     中文），匹配在第一项即成功，永远不会 fall through 到 Yuanti SC，整条栈
+     被堵死，中文会渲染成常规黑体。实测 Yuanti SC 在 Chrome 生效且圆润清晰。 */
+  --font-round: "Yuanti SC", "圆体-简", "Hiragino Maru Gothic ProN",
                 "PingFang SC", "Microsoft YaHei", sans-serif;
 
   /* 间距 */
@@ -2470,8 +2584,18 @@ body {
 .slot.is-shaking { animation: shake var(--dur-shake) ease-in-out; }
 
 /* ── 虚拟键盘 ────────────────────────── */
-.keyboard { display: flex; flex-direction: column; gap: var(--gap-xs); align-items: center; }
+/* 三行必须复现真实 ANSI 键盘的逐行右移，键距 = 44px 键宽 + 4px gap = 48px：
+   qwertyuiop 起始 1.5u（Tab 后）→ 偏移 0
+   asdfghjkl;' 起始 1.75u（Caps 后）→ 偏移 12px（0.25 键距）
+   zxcvbnm,./ 起始 2.25u（Shift 后）→ 偏移 36px（0.75 键距）
+   若让各行各自居中，home 行因有 11 键反而最靠左、q 与 z 同列，方向与真键盘
+   相反 —— 这套屏幕键盘的全部目的是把空间记忆迁移到物理键盘，几何搞反等于
+   在教错的位置感，比没有键盘更糟。 */
+.keyboard { display: flex; flex-direction: column; gap: var(--gap-xs); align-items: flex-start; }
 .kb-row { display: flex; gap: var(--gap-xs); }
+.kb-row:nth-child(2) { margin-left: 12px; }
+.kb-row:nth-child(3) { margin-left: 36px; }
+.kb-row:nth-child(4) { margin-left: 150px; }   /* 空格条落在键盘块中段 */
 
 .kb-key {
   width: 44px;
@@ -2734,7 +2858,9 @@ git commit -m "feat: 添加设计令牌、基础样式与三屏页面骨架"
 (function () {
   'use strict';
 
-  const ROWS = ['qwertyuiop', 'asdfghjkl;', 'zxcvbnm,.'];
+  // 补全 ' 与 / 两个键位：标点关会用到它们，而屏幕键盘上没有对应键节点时，
+  // 高亮与指法提示都会失效 —— 那正是给 6 岁儿童的核心脚手架。
+  const ROWS = ['qwertyuiop', "asdfghjkl;'", 'zxcvbnm,./'];
   const SHAKE_MS = 300;
   const DOWN_MS = 120;
 
@@ -3237,7 +3363,7 @@ git commit -m "feat: 添加题目卡片、输入槽位与狐狸反馈"
   - `FT.Screens.renderTopbar(state)` → 刷新星星与今日进度
   - `FT.Screens.renderLevels(track, levels, progress, onPick)` → 渲染关卡网格
   - `FT.Screens.showTrack(track)` → 显示某条学习线的关卡列表
-  - `FT.Screens.renderResult(payload)` → `payload = { stars, accuracy, newItems, maxCombo }`
+  - `FT.Screens.renderResult(payload)` → `payload = { stars, accuracy, newItems, maxCombo, kpm }`；`kpm` 为每分钟正确按键数，仅展示、不参与星级
   - `FT.Screens.renderStats(state, levelsByTrack)` → 填充成绩面板
   - `FT.Screens.toggleStats()` → 展开/收起成绩面板，返回展开后的可见性
   - `FT.Screens.setImeWarning(isVisible)`
@@ -3328,6 +3454,7 @@ git commit -m "feat: 添加题目卡片、输入槽位与狐狸反馈"
     if (detail) {
       const percent = Math.round(payload.accuracy * 100);
       const parts = ['准确率 ' + percent + '%'];
+      if (payload.kpm > 0) { parts.push('每分钟 ' + payload.kpm + ' 键'); }
       if (payload.maxCombo >= 5) { parts.push('最高连击 ' + payload.maxCombo); }
       detail.textContent = parts.join(' · ');
     }
@@ -3423,7 +3550,7 @@ FT.Screens.showTrack('zh');
 FT.Screens.renderTopbar({ stars: 12, daily: { done: 2, goal: 3 } });
 FT.Screens.show('result');
 FT.Screens.renderResult({
-  stars: 3, accuracy: 0.97, maxCombo: 8,
+  stars: 3, accuracy: 0.97, maxCombo: 8, kpm: 42,
   newItems: [{ text: '苹果', emoji: '🍎', lang: 'zh-CN' }]
 });
 FT.Screens.setImeWarning(true);
@@ -3469,6 +3596,7 @@ git commit -m "feat: 添加三屏切换、关卡列表与结算屏"
 
   const IME_HIDE_MS = 4000;
   const NEXT_QUESTION_MS = 700;
+  const MS_PER_MINUTE = 60000;
 
   const storage = FT.Storage.create();
   let state = FT.Storage.rollDaily(storage.load(), todayString());
@@ -3538,10 +3666,17 @@ git commit -m "feat: 添加三屏切换、关卡列表与结算屏"
       .filter((entry) => entry.text);
   }
 
+  function keysPerMinute() {
+    const elapsed = (session.finishedAt || Date.now()) - session.startedAt;
+    if (elapsed <= 0) { return 0; }
+    return Math.round(session.correctKeys / (elapsed / MS_PER_MINUTE));
+  }
+
   function finishSession() {
     const accuracy = FT.Session.accuracy(session);
     const stars = FT.Session.stars(accuracy);
     const newItems = collectNewItems();
+    const kpm = keysPerMinute();
     const now = Date.now();
 
     const mastery = { ...state.mastery };
@@ -3561,7 +3696,7 @@ git commit -m "feat: 添加三屏切换、关卡列表与结算屏"
     });
 
     FT.Audio.win();
-    FT.Screens.renderResult({ stars, accuracy, newItems, maxCombo: session.maxCombo });
+    FT.Screens.renderResult({ stars, accuracy, newItems, kpm, maxCombo: session.maxCombo });
     FT.Screens.show('result');
   }
 
@@ -3708,7 +3843,7 @@ git commit -m "feat: 添加三屏切换、关卡列表与结算屏"
 - [ ] **Step 3: 修复验证中发现的问题并提交**
 
 ```bash
-node --test tests/
+node --test
 git add js/app.js
 git commit -m "feat: 装配应用主流程与输入法拦截检测"
 ```
@@ -3724,7 +3859,7 @@ git commit -m "feat: 装配应用主流程与输入法拦截检测"
 - [ ] **Step 1: 跑覆盖率，补齐不足 80% 的核心模块**
 
 ```bash
-node --test --experimental-test-coverage tests/
+node --test --experimental-test-coverage
 ```
 
 Expected: `js/core/` 下各文件行覆盖 ≥ 80%。低于阈值的模块，针对未覆盖分支补测试后重跑。
@@ -3756,7 +3891,7 @@ console.log(FT.Levels.buildEnglish([], []));   // 期望 []，不抛错
 ```markdown
 # 手动验收清单
 
-每次改动 UI 层后走一遍。核心层由 `node --test tests/` 覆盖。
+每次改动 UI 层后走一遍。核心层由 `node --test` 覆盖。
 
 ## 环境
 - [ ] Chrome 双击 `index.html` 可用
@@ -3787,6 +3922,7 @@ console.log(FT.Levels.buildEnglish([], []));   // 期望 []，不抛错
 ## 结算屏
 - [ ] 星级符合准确率三档（≥95% 三星 / ≥85% 两星 / 其余一星）
 - [ ] 任何情况下都不出现 0 星
+- [ ] 显示每分钟正确按键数，且它不影响星级
 - [ ] 新词列表可点击朗读
 
 ## 持久化
@@ -3810,7 +3946,7 @@ console.log(FT.Levels.buildEnglish([], []));   // 期望 []，不抛错
 - [ ] **Step 5: 提交**
 
 ```bash
-node --test tests/
+node --test
 git add docs/manual-acceptance.md
 git commit -m "test: 补齐核心层覆盖率并添加手动验收清单"
 ```
@@ -3821,10 +3957,10 @@ git commit -m "test: 补齐核心层覆盖率并添加手动验收清单"
 
 ```bash
 # 跑测试
-node --test tests/
+node --test
 
 # 跑测试带覆盖率
-node --test --experimental-test-coverage tests/
+node --test --experimental-test-coverage
 
 # 首次准备生成环境
 python3 -m venv .venv && ./.venv/bin/pip install -r tools/requirements.txt

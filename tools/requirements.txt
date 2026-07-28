@@ -1,0 +1,2 @@
+pypinyin>=0.53
+hanzipy>=0.4
