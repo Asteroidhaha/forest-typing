@@ -2183,11 +2183,14 @@ window.FT.Data.enKeys = [
   { id: 'bottom-row', title: '下排字母',    chars: 'zxcvbnm' },
   { id: 'all-letters', title: '全部字母',   chars: 'abcdefghijklmnopqrstuvwxyz' },
   { id: 'shift-caps', title: '大写字母',    chars: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ' },
-  { id: 'punctuation', title: '常用标点',   chars: ",.?!'" }
+  { id: 'punctuation', title: '常用标点',   chars: ",.;'/" }
 ];
 ```
 
-说明：Task 5 的 `pressKey` 只对期望值为 `A–Z` 的题目区分大小写，因此大写关能正确要求按出大写，其余关卡保持大小写不敏感。`?` `!` 需按 Shift 组合键，浏览器给出的 `event.key` 已是 `?` / `!` 本身，长度为 1，可直接判定。
+两点说明：
+
+- Task 5 的 `pressKey` 只对期望值为 `A–Z` 的题目区分大小写，因此大写关能正确要求按出大写，其余关卡保持大小写不敏感。
+- **标点关只收录可直接敲出的字符 `,.;'/`，不收 `?` `!`。** 后两者是 Shift 组合键，虚拟键盘上没有对应键节点，`FT.Fingers.forKey` 也查不到手指归属（`fingers.js` 登记的是物理键面字符，这是正确建模）。结果是孩子打到这类题时屏幕键盘不会有键亮起、指法提示栏为空 —— 而屏幕键盘加指法提示正是给 6 岁儿童的核心脚手架。Shift 组合键对这个年龄段本身也过早。选定的五个字符全部在虚拟键盘上有键位、且都能查到手指（`,`→右手中指，`.`→右手无名指，`;` `'` `/`→右手小指）。
 
 - [ ] **Step 2: 验证键位关能被关卡模块正确装配**
 
@@ -2843,7 +2846,9 @@ git commit -m "feat: 添加设计令牌、基础样式与三屏页面骨架"
 (function () {
   'use strict';
 
-  const ROWS = ['qwertyuiop', 'asdfghjkl;', 'zxcvbnm,.'];
+  // 补全 ' 与 / 两个键位：标点关会用到它们，而屏幕键盘上没有对应键节点时，
+  // 高亮与指法提示都会失效 —— 那正是给 6 岁儿童的核心脚手架。
+  const ROWS = ['qwertyuiop', "asdfghjkl;'", 'zxcvbnm,./'];
   const SHAKE_MS = 300;
   const DOWN_MS = 120;
 
