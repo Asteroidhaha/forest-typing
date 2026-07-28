@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>林间打字</title>
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+
+<div id="too-small">
+  <div class="emoji">🦊</div>
+  <div>请在电脑上打开，我们需要键盘哦</div>
+</div>
+
+<!-- 首页 -->
+<section id="screen-home" class="screen is-active">
+  <div class="topbar">
+    <span class="title">林间打字</span>
+    <span class="spacer"></span>
+    <span>⭐ <span id="star-count">0</span></span>
+    <span id="daily-progress">今日 0/3</span>
+    <button id="btn-mute" class="icon-btn" type="button">🔊</button>
+  </div>
+  <div class="track-picker">
+    <button class="track-card" type="button" data-track="zh">
+      <div class="tc-icon">🏮</div>
+      <div class="tc-name">拼音岛</div>
+      <div class="tc-sub">看汉字，打拼音</div>
+    </button>
+    <button class="track-card" type="button" data-track="en">
+      <div class="tc-icon">🌿</div>
+      <div class="tc-name">字母林</div>
+      <div class="tc-sub">认键位，打单词</div>
+    </button>
+  </div>
+  <div id="level-list-zh" class="level-grid" hidden></div>
+  <div id="level-list-en" class="level-grid" hidden></div>
+  <button id="btn-stats" class="text-link" type="button">看看我的成绩</button>
+  <div id="stats-panel" class="card" hidden></div>
+</section>
+
+<!-- 练习屏 -->
+<section id="screen-play" class="screen">
+  <div class="topbar">
+    <span class="title" id="play-title">练习</span>
+    <span class="spacer"></span>
+    <span>⭐ <span id="star-count-play">0</span></span>
+    <button id="btn-back" class="icon-btn" type="button">← 回家</button>
+  </div>
+  <div id="ime-banner">请按 Shift 切到英文输入法哦 🦊</div>
+  <div id="stage-slot"></div>
+  <div id="fox" data-mood="idle">🦊</div>
+  <div class="fox-line" id="fox-line">一起来打字吧！</div>
+  <div id="finger-hint"></div>
+  <div id="keyboard-slot"></div>
+</section>
+
+<!-- 结算屏 -->
+<section id="screen-result" class="screen">
+  <div class="stars" id="result-stars"></div>
+  <div id="result-detail"></div>
+  <div id="result-new-items"></div>
+  <button id="btn-again" class="icon-btn" type="button">再来一关</button>
+  <button id="btn-home" class="icon-btn" type="button">回家</button>
+</section>
+
+<!-- 核心层：顺序不可调换 -->
+<script src="js/core/fingers.js"></script>
+<script src="js/core/pinyin.js"></script>
+<script src="js/core/storage.js"></script>
+<script src="js/core/mastery.js"></script>
+<script src="js/core/session.js"></script>
+<script src="js/core/levels.js"></script>
+
+<!-- 词库 -->
+<script src="js/data/en-keys.js"></script>
+<script src="js/data/en-words.js"></script>
+<script src="js/data/zh-pinyin.js"></script>
+<script src="js/data/zh-chars.js"></script>
+<script src="js/data/zh-words.js"></script>
+
+<!-- UI 层 -->
+<script src="js/audio.js"></script>
+<script src="js/ui/keyboard.js"></script>
+<script src="js/ui/stage.js"></script>
+<script src="js/ui/screens.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
