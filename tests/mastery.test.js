@@ -26,6 +26,16 @@ test('权重按盒号与错题标记取值', () => {
   assert.strictEqual(Mastery.weightOf({ b: 2, m: true }), 5, '错题标记优先于盒号');
 });
 
+test('错题标记的权重显著高于同盒号的非错题', () => {
+  const masterRecord = { b: 2, s: 9, c: 9, k: 9, m: false, t: 0 };
+  const missedRecord = { b: 2, s: 9, c: 9, k: 9, m: true, t: 0 };
+  const masterWeight = Mastery.weightOf(masterRecord);
+  const missedWeight = Mastery.weightOf(missedRecord);
+  assert.strictEqual(masterWeight, 0.3);
+  assert.strictEqual(missedWeight, 5);
+  assert.ok(missedWeight > masterWeight, '错题权重应远高于掌握题');
+});
+
 test('答对累加连对数并升入 box1', () => {
   const next = Mastery.update(Mastery.NEW_RECORD, true, 1000);
   assert.strictEqual(next.b, 1);
@@ -75,13 +85,13 @@ test('抽取不重复', () => {
   assert.strictEqual(new Set(picked.map((x) => x.id)).size, 3);
 });
 
-test('错题在加权抽取中优先于已掌握条目', () => {
+test('错题标记的权重优先于同盒号的非错题条目', () => {
   const map = {
     a: { b: 2, s: 9, c: 9, k: 9, m: false, t: 0 },
     b: { b: 2, s: 9, c: 9, k: 9, m: false, t: 0 },
     c: { b: 2, s: 9, c: 9, k: 9, m: false, t: 0 },
     d: { b: 2, s: 9, c: 9, k: 9, m: false, t: 0 },
-    e: { b: 0, s: 1, c: 0, k: 0, m: true, t: 0 }
+    e: { b: 2, s: 9, c: 9, k: 9, m: true, t: 0 }
   };
   let hitCount = 0;
   for (let seed = 0; seed < 100; seed += 1) {
