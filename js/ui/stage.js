@@ -23,20 +23,13 @@
 
   function buildVisual(question) {
     const item = question.item || {};
-    if (item.e) {
-      const node = document.createElement('div');
-      node.className = 'q-emoji';
-      node.textContent = item.e;
-      return node;
-    }
-    // 中文条目没有独立于汉字之外的释义字段，勉强用汉字本身兜底只是把主字重复一遍；
-    // 版面直接留给下方的大汉字 + 拼音，不渲染徽章。
-    if (isChinese(question)) { return null; }
-    const gloss = item.z;
-    if (!gloss) { return null; }
+    if (!item.e) { return null; }
+    // 无 emoji 时不再另建徽章：徽章能显示的内容（中文 item.h、英文 item.z）
+    // 恒等于卡片上已有的主字或 .q-gloss，必然重复，不提供新信息。
+    // 版面直接留给主字（+ 拼音/释义），不渲染徽章。
     const node = document.createElement('div');
-    node.className = 'q-fallback';
-    node.textContent = gloss;
+    node.className = 'q-emoji';
+    node.textContent = item.e;
     return node;
   }
 

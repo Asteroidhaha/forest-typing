@@ -53,22 +53,6 @@
 
 .q-emoji { font-size: 84px; line-height: 1.1; }
 
-/* 胶囊形而非固定圆形：短文字保持圆润，长释义（如"跟…一起"）也能完整撑开，不截断。 */
-.q-fallback {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 104px;
-  height: 104px;
-  padding: 0 var(--gap-lg);
-  border-radius: 999px;
-  background: var(--moss-soft);
-  color: var(--surface);
-  font-size: 26px;
-  font-weight: 700;
-  white-space: nowrap;
-}
-
 .q-main { font-size: 56px; font-weight: 700; letter-spacing: 0.12em; }
 .q-pinyin { font-size: 24px; color: var(--ink-soft); letter-spacing: 0.08em; }
 .q-gloss { font-size: 20px; color: var(--ink-soft); }
