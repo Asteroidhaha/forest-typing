@@ -1814,7 +1814,7 @@ git commit -m "feat: 添加语料生成管线与 800 条英文词库"
 | 时间 | `time` | 45 | 55 |
 | 果蔬 | `fruit` | 45 | 55 |
 | 食物 | `food` | 45 | 60 |
-| 学校 | `school` | 50 | 65 |
+| 学校 | `school` | 50 | 60 |
 | **合计** | | **700** | **800** |
 
 - [ ] **Step 1: 扩展生成脚本**
@@ -1842,12 +1842,47 @@ def read_themed_lines(path: pathlib.Path) -> list:
     return rows
 
 
-def build_chinese(path: pathlib.Path, expect: int, is_word: bool) -> list:
+ZH_THEMES = (
+    "body", "family", "animals", "plants", "nature", "numbers", "position",
+    "verbs", "colors", "things", "time", "fruit", "food", "school",
+)
+
+# 每主题精确配额。脚本必须逐主题校验 —— 只校验总数的话，把某行主题名
+# 打错、或在两个主题间挪错条目，只要总数不变就会静默通过，而 levels.js
+# 的孤儿告警只是软警告不会中断。
+ZH_CHAR_QUOTA = {
+    "body": 50, "family": 40, "animals": 60, "plants": 45, "nature": 60,
+    "numbers": 40, "position": 40, "verbs": 80, "colors": 30, "things": 70,
+    "time": 45, "fruit": 45, "food": 45, "school": 50,
+}
+ZH_WORD_QUOTA = {
+    "body": 55, "family": 55, "animals": 60, "plants": 55, "nature": 60,
+    "numbers": 50, "position": 50, "verbs": 70, "colors": 45, "things": 70,
+    "time": 55, "fruit": 55, "food": 60, "school": 60,
+}
+
+
+def check_quota(name: str, rows: list, quota: dict) -> None:
+    counted = {}
+    for row in rows:
+        counted[row["t"]] = counted.get(row["t"], 0) + 1
+    for theme in quota:
+        actual = counted.get(theme, 0)
+        if actual != quota[theme]:
+            sys.exit(f"{name} 主题 {theme!r} 应为 {quota[theme]} 条，实际 {actual} 条")
+    total = sum(quota.values())
+    if len(rows) != total:
+        sys.exit(f"{name} 合计应为 {total} 条，实际 {len(rows)} 条")
+
+
+def build_chinese(path: pathlib.Path, quota: dict, is_word: bool) -> list:
     from pypinyin import pinyin, lazy_pinyin, Style
 
     rows = []
     seen = set()
     for theme, text, emoji, lineno in read_themed_lines(path):
+        if theme not in ZH_THEMES:
+            sys.exit(f"{path.name} 第 {lineno} 行主题非法: {theme!r}（合法值见 ZH_THEMES）")
         if text in seen:
             sys.exit(f"{path.name} 第 {lineno} 行条目重复: {text!r}")
         seen.add(text)
@@ -1868,8 +1903,7 @@ def build_chinese(path: pathlib.Path, expect: int, is_word: bool) -> list:
 
         rows.append({"h": text, "p": toned, "k": keys, "e": emoji, "t": theme, "d": difficulty})
 
-    if len(rows) != expect:
-        sys.exit(f"{path.name} 应为 {expect} 条，实际 {len(rows)} 条")
+    check_quota(path.name, rows, quota)
     return rows
 
 
@@ -1914,10 +1948,10 @@ def main() -> None:
     emit("zh-pinyin.js", "zhPinyin", build_pinyin_basics())
 
     print("生成中文单字…")
-    emit("zh-chars.js", "zhChars", build_chinese(CORPUS / "zh-chars.txt", 700, is_word=False))
+    emit("zh-chars.js", "zhChars", build_chinese(CORPUS / "zh-chars.txt", ZH_CHAR_QUOTA, is_word=False))
 
     print("生成中文词语…")
-    emit("zh-words.js", "zhWords", build_chinese(CORPUS / "zh-words.txt", 800, is_word=True))
+    emit("zh-words.js", "zhWords", build_chinese(CORPUS / "zh-words.txt", ZH_WORD_QUOTA, is_word=True))
 
     print("完成。")
 ```
