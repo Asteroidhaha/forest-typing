@@ -2,6 +2,7 @@
 const test = require('node:test');
 const assert = require('node:assert');
 const Mastery = require('../js/core/mastery.js');
+const Session = require('../js/core/session.js');
 
 const POOL = [
   { id: 'a' }, { id: 'b' }, { id: 'c' }, { id: 'd' }, { id: 'e' }
@@ -109,4 +110,42 @@ test('pick 不修改原题池', () => {
 
 test('空题池返回空数组', () => {
   assert.deepStrictEqual(Mastery.pick([], {}, 5, () => 0.5), []);
+});
+
+// 回归覆盖 C2：真实语料条目（{w,z,e,t,d} / {h,p,k,e,t,d}，没有天然 id 字段）
+// 必须先经 Session.toQuestion() 转换出带 id 的 question，pick() 才能按掌握度正确加权。
+// 之前 app.js 把顺序写反（先 pick 原始条目再转换），masteryMap[item.id] 恒为 undefined，
+// 权重退化成均匀随机——这条测试用真实形状走完整链路，能捕捉住这类回归。
+test('真实语料条目经 toQuestion 转换后，pick 按掌握度正确加权（回归 C2）', () => {
+  const rawPool = [
+    { w: 'cat', z: '猫', e: '🐱', t: 'animals', d: 1 },
+    { w: 'dog', z: '狗', e: '🐶', t: 'animals', d: 1 },
+    { w: 'pig', z: '猪', e: '🐷', t: 'animals', d: 1 },
+    { h: '兔子', p: 'tùzi', k: 'tuzi', e: '🐰', t: 'animals', d: 1 },
+    { h: '熊猫', p: 'xióngmāo', k: 'xiongmao', e: '🐼', t: 'animals', d: 1 }
+  ];
+  const questions = rawPool.map(Session.toQuestion);
+
+  // 断言转换确实产出了真实的 id 形状（en:xxx / zh:xxx），否则下面的权重断言没有意义
+  assert.deepStrictEqual(
+    questions.map((q) => q.id),
+    ['en:cat', 'en:dog', 'en:pig', 'zh:兔子', 'zh:熊猫']
+  );
+
+  const mastered = { b: 2, s: 9, c: 9, k: 9, m: false, t: 0 };
+  const missed = { b: 2, s: 9, c: 9, k: 9, m: true, t: 0 };
+  const masteryMap = {
+    'en:cat': mastered,
+    'en:dog': mastered,
+    'en:pig': mastered,
+    'zh:兔子': missed,
+    'zh:熊猫': mastered
+  };
+
+  let hitCount = 0;
+  for (let seed = 0; seed < 100; seed += 1) {
+    const rng = () => (seed + 0.5) / 100;
+    if (Mastery.pick(questions, masteryMap, 1, rng)[0].id === 'zh:兔子') { hitCount += 1; }
+  }
+  assert.ok(hitCount > 70, `错题应被高频抽中，实际 ${hitCount}/100`);
 });

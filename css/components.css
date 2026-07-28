@@ -249,7 +249,8 @@
   text-align: center;
 }
 
-.track-card:hover { box-shadow: var(--shadow-lift); }
+.track-card:hover:not(:disabled) { box-shadow: var(--shadow-lift); }
+.track-card:disabled { opacity: 0.45; cursor: not-allowed; }
 .track-card .tc-icon {
   display: inline-flex;
   align-items: center;
