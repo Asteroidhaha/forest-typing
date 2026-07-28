@@ -1,0 +1,801 @@
+# theme	词	emoji
+body	眼睛	👁️
+body	鼻子	👃
+body	耳朵	👂
+body	手指	☝️
+body	头发	💇
+body	脸蛋	😊
+body	牙齿	🦷
+body	手掌	🤚
+body	胳膊	💪
+body	膝盖	🦵
+body	眉毛	🤨
+body	嘴巴	👄
+body	舌头	👅
+body	肚子
+body	脖子
+body	肩膀
+body	后背
+body	胸口
+body	手臂
+body	手腕
+body	脚趾
+body	脚跟
+body	皮肤
+body	骨头
+body	肌肉
+body	汗水
+body	眼泪
+body	心跳
+body	呼吸
+body	血液
+body	身高
+body	体重
+body	健康
+body	发烧
+body	咳嗽
+body	力气
+body	打喷嚏
+body	嗓子
+body	额头
+body	眼皮
+body	睫毛
+body	门牙
+body	大拇指
+body	伤口
+body	五官
+body	心脏
+body	大脑
+body	肚脐
+body	关节
+body	骨骼
+body	体温
+body	姿势
+body	个子
+body	力量
+body	声音
+family	妈妈	👩
+family	爸爸	👨
+family	爷爷	👴
+family	奶奶	👵
+family	哥哥	👦
+family	姐姐	👧
+family	弟弟	👦
+family	妹妹	👧
+family	叔叔	👨
+family	阿姨	👩
+family	家人	👪
+family	宝宝	👶
+family	婴儿	👶
+family	舅舅	👨
+family	姑姑	👩
+family	外公
+family	外婆
+family	姥姥
+family	姥爷
+family	表哥
+family	表姐
+family	表弟
+family	表妹
+family	堂哥
+family	堂姐
+family	堂弟
+family	堂妹
+family	女儿
+family	儿子
+family	孙子
+family	孙女
+family	夫妻
+family	父母
+family	父亲
+family	母亲
+family	兄弟
+family	姐妹
+family	亲人
+family	家庭
+family	家长
+family	长大
+family	老人
+family	孩子
+family	大人
+family	小孩
+family	新郎
+family	新娘
+family	丈夫
+family	妻子
+family	亲戚
+family	祖父
+family	祖母
+family	姨妈
+family	舅妈
+family	一家人
+animals	老虎	🐯
+animals	大象	🐘
+animals	熊猫	🐼
+animals	狮子	🦁
+animals	斑马	🦓
+animals	长颈鹿	🦒
+animals	猴子	🐒
+animals	兔子	🐰
+animals	蝴蝶	🦋
+animals	蜜蜂	🐝
+animals	蚂蚁	🐜
+animals	蜘蛛	🕷️
+animals	骆驼	🐫
+animals	鳄鱼	🐊
+animals	乌龟	🐢
+animals	螃蟹	🦀
+animals	金鱼	🐠
+animals	鲨鱼	🦈
+animals	鲸鱼	🐳
+animals	海豚	🐬
+animals	章鱼	🐙
+animals	蜗牛	🐌
+animals	青蛙	🐸
+animals	老鼠	🐭
+animals	松鼠	🐿️
+animals	袋鼠	🦘
+animals	考拉	🐨
+animals	企鹅	🐧
+animals	孔雀	🦚
+animals	猫头鹰	🦉
+animals	蝙蝠	🦇
+animals	鹦鹉	🦜
+animals	天鹅	🦢
+animals	恐龙	🦖
+animals	蜥蜴	🦎
+animals	狐狸
+animals	海龟
+animals	蜻蜓
+animals	鸵鸟
+animals	螳螂
+animals	蟋蟀
+animals	萤火虫
+animals	毛毛虫
+animals	大猩猩
+animals	小蝌蚪
+animals	犀牛
+animals	河马
+animals	野猪
+animals	水牛
+animals	山羊
+animals	绵羊
+animals	公鸡
+animals	母鸡
+animals	小鸡
+animals	野兔
+animals	家猫
+animals	昆虫
+animals	动物
+animals	害虫
+animals	食蚁兽
+plants	大树	🌳
+plants	小草	🌱
+plants	鲜花	🌸
+plants	花朵	🌸
+plants	花瓣	🌸
+plants	树叶	🍂
+plants	种子	🌱
+plants	竹子	🎋
+plants	松树	🌲
+plants	玫瑰	🌹
+plants	菊花	🌼
+plants	荷花	🪷
+plants	向日葵	🌻
+plants	仙人掌	🌵
+plants	蒲公英	🌼
+plants	樱花	🌸
+plants	郁金香	🌷
+plants	百合	🌷
+plants	枫叶	🍁
+plants	柳树	🌳
+plants	树木
+plants	树枝
+plants	树根
+plants	树干
+plants	树皮
+plants	幼苗
+plants	嫩芽
+plants	花园
+plants	花盆
+plants	花草
+plants	草地
+plants	草坪
+plants	森林
+plants	树林
+plants	竹林
+plants	菜园
+plants	农田
+plants	麦田
+plants	稻田
+plants	发芽
+plants	开花
+plants	泥土
+plants	肥料
+plants	落叶
+plants	叶子
+plants	花苞
+plants	花蕾
+plants	花香
+plants	农庄
+plants	庄稼
+plants	麦子
+plants	稻子
+plants	禾苗
+plants	芦苇
+plants	苔藓
+nature	太阳	☀️
+nature	月亮	🌙
+nature	星星	⭐
+nature	白云	☁️
+nature	乌云	☁️
+nature	下雨	🌧️
+nature	雨滴	💧
+nature	彩虹	🌈
+nature	打雷	⛈️
+nature	闪电	⚡
+nature	下雪	❄️
+nature	雪花	❄️
+nature	大海	🌊
+nature	高山	⛰️
+nature	山峰	⛰️
+nature	沙漠	🏜️
+nature	火山	🌋
+nature	岛屿	🏝️
+nature	日出	🌅
+nature	日落	🌇
+nature	冰块	🧊
+nature	大风	💨
+nature	微风	🍃
+nature	台风	🌀
+nature	沙滩	🏖️
+nature	湖泊
+nature	河流
+nature	瀑布
+nature	雾气
+nature	晚霞
+nature	朝霞
+nature	星空
+nature	天空
+nature	龙卷风
+nature	沙尘暴
+nature	岩石
+nature	石头
+nature	海浪
+nature	海洋
+nature	小溪
+nature	山谷
+nature	山洞
+nature	山坡
+nature	平原
+nature	原野
+nature	荒野
+nature	丘陵
+nature	悬崖
+nature	矿石
+nature	自然
+nature	天气
+nature	气温
+nature	阳光
+nature	星光
+nature	风景
+nature	景色
+nature	潮水
+nature	泉水
+nature	洪水
+nature	地震
+numbers	数字	🔢
+numbers	一个	1️⃣
+numbers	两个	2️⃣
+numbers	三个	3️⃣
+numbers	十个	🔟
+numbers	第一	🥇
+numbers	加法	➕
+numbers	减法	➖
+numbers	乘法	✖️
+numbers	除法	➗
+numbers	等于
+numbers	大于
+numbers	小于
+numbers	一半
+numbers	单数
+numbers	双数
+numbers	第二
+numbers	第三
+numbers	最多
+numbers	最少
+numbers	几个
+numbers	许多
+numbers	一些
+numbers	一对
+numbers	一双
+numbers	一打
+numbers	号码
+numbers	序号
+numbers	一共
+numbers	总共
+numbers	总数
+numbers	个数
+numbers	数量
+numbers	数目
+numbers	整数
+numbers	小数
+numbers	奇数
+numbers	偶数
+numbers	正数
+numbers	负数
+numbers	分数
+numbers	一二三
+numbers	数不清
+numbers	一百
+numbers	一千
+numbers	一万
+numbers	十分
+numbers	百倍
+numbers	一位
+numbers	一桩事
+position	上面	⬆️
+position	下面	⬇️
+position	左边	⬅️
+position	右边	➡️
+position	前面
+position	后面
+position	里面
+position	外面
+position	中间
+position	东边
+position	西边
+position	南边
+position	北边
+position	附近
+position	远处
+position	旁边
+position	中心
+position	角落
+position	楼上
+position	楼下
+position	前方
+position	后方
+position	上方
+position	下方
+position	里边
+position	外边
+position	东方
+position	西方
+position	南方
+position	北方
+position	正中
+position	四周
+position	周围
+position	环绕
+position	一圈
+position	最前面
+position	当中
+position	两边
+position	两侧
+position	内部
+position	外部
+position	顶部
+position	底部
+position	边界
+position	形状
+position	状态
+position	方向
+position	位置
+position	空间
+position	对面
+verbs	跑步	🏃
+verbs	跳绳	🤸
+verbs	游泳	🏊
+verbs	骑车	🚴
+verbs	画画	🎨
+verbs	写字	✍️
+verbs	唱歌	🎤
+verbs	跳舞	💃
+verbs	拍手	👏
+verbs	握手	🤝
+verbs	拥抱	🤗
+verbs	微笑	😊
+verbs	大笑	😂
+verbs	哭泣	😢
+verbs	睡觉	😴
+verbs	刷牙	🪥
+verbs	洗手	🧼
+verbs	穿衣	👕
+verbs	打球	⚽
+verbs	爬山	⛰️
+verbs	散步	🚶
+verbs	读书	📖
+verbs	做饭	🍳
+verbs	吃饭	🍚
+verbs	喝水	💧
+verbs	起床
+verbs	梳头
+verbs	洗脸
+verbs	洗澡
+verbs	叠被子
+verbs	穿鞋
+verbs	脱鞋
+verbs	系鞋带
+verbs	打扫
+verbs	扫地
+verbs	擦桌子
+verbs	收拾
+verbs	整理
+verbs	拖地
+verbs	浇花
+verbs	喂鱼
+verbs	种花
+verbs	摘花
+verbs	捡球
+verbs	接球
+verbs	踢毽子
+verbs	放风筝
+verbs	堆雪人
+verbs	捉迷藏
+verbs	讲故事
+verbs	做游戏
+verbs	写作业
+verbs	问问题
+verbs	举手
+verbs	点头
+verbs	摇头
+verbs	眨眼
+verbs	打哈欠
+verbs	伸懒腰
+verbs	蹲下
+verbs	站起来
+verbs	坐下
+verbs	躺下
+verbs	跳起来
+verbs	走路
+verbs	游戏
+verbs	回答
+verbs	鼓掌
+verbs	拍球
+verbs	滑滑梯
+colors	红色	🔴
+colors	橙色	🟠
+colors	黄色	🟡
+colors	绿色	🟢
+colors	蓝色	🔵
+colors	紫色	🟣
+colors	黑色	⚫
+colors	白色	⚪
+colors	粉色	🩷
+colors	棕色	🟤
+colors	金色	✨
+colors	银色	🥈
+colors	彩色	🌈
+colors	灰色
+colors	深红
+colors	浅蓝
+colors	天蓝
+colors	草绿
+colors	鲜红
+colors	鲜艳
+colors	五颜六色
+colors	色彩
+colors	颜色
+colors	彩虹色
+colors	深绿
+colors	浅绿
+colors	深蓝
+colors	浅黄
+colors	浅粉
+colors	暗红
+colors	鲜黄
+colors	金黄
+colors	雪白
+colors	漆黑
+colors	火红
+colors	橘黄
+colors	纯白
+colors	彩色笔
+colors	调色板
+colors	染色
+colors	涂色
+colors	浅紫
+colors	深紫
+colors	乳白
+colors	天青色
+things	椅子	🪑
+things	书包	🎒
+things	铅笔	✏️
+things	尺子	📏
+things	剪刀	✂️
+things	雨伞	☂️
+things	钥匙	🔑
+things	眼镜	👓
+things	手表	⌚
+things	时钟	🕐
+things	窗户	🪟
+things	大门	🚪
+things	房子	🏠
+things	汽车	🚗
+things	自行车	🚲
+things	轮船	🚢
+things	飞机	✈️
+things	火车	🚂
+things	台灯	💡
+things	杯子	☕
+things	盘子	🍽️
+things	勺子	🥄
+things	筷子	🥢
+things	篮子	🧺
+things	箱子	📦
+things	盒子	📦
+things	足球	⚽
+things	篮球	🏀
+things	风筝	🪁
+things	气球	🎈
+things	积木	🧱
+things	玩具	🧸
+things	钢琴	🎹
+things	口琴	🎵
+things	手机	📱
+things	桌子
+things	书桌
+things	枕头
+things	被子
+things	碗筷
+things	毛巾
+things	毯子
+things	梳子
+things	镜子
+things	门锁
+things	窗帘
+things	墙壁
+things	灯泡
+things	水壶
+things	水杯
+things	水桶
+things	棋盘
+things	网球拍
+things	小提琴
+things	吉他
+things	电视
+things	电脑
+things	电话
+things	冰箱
+things	洗衣机
+things	风扇
+things	雨衣
+things	帽子
+things	鞋子
+things	袜子
+things	衣服
+things	裤子
+things	书本
+things	本子
+things	文具盒
+time	时间	⏰
+time	今天	📅
+time	明天	🌅
+time	昨天	🌙
+time	早上	🌅
+time	中午	☀️
+time	下午	🌇
+time	晚上	🌙
+time	晚安	😴
+time	分钟	⏱️
+time	小时	🕐
+time	星期	📅
+time	周末	🎉
+time	春天	🌸
+time	夏天	☀️
+time	秋天	🍂
+time	冬天	❄️
+time	生日	🎂
+time	现在	⏰
+time	一年	📅
+time	年龄
+time	岁数
+time	光阴
+time	日历
+time	时光
+time	月初
+time	月末
+time	年初
+time	年末
+time	曾经
+time	将来
+time	过去
+time	未来
+time	永远
+time	经常
+time	常常
+time	一阵子
+time	瞬间
+time	白天
+time	黑夜
+time	昼夜
+time	今日
+time	明日
+time	昨日
+time	古代
+time	现代
+time	一会儿
+time	马上
+time	立刻
+time	不久
+time	很久
+time	长久
+time	永久
+time	元宵
+time	闲暇
+fruit	苹果	🍎
+fruit	香蕉	🍌
+fruit	西瓜	🍉
+fruit	葡萄	🍇
+fruit	草莓	🍓
+fruit	橙子	🍊
+fruit	柠檬	🍋
+fruit	桃子	🍑
+fruit	梨子	🍐
+fruit	樱桃	🍒
+fruit	菠萝	🍍
+fruit	芒果	🥭
+fruit	椰子	🥥
+fruit	猕猴桃	🥝
+fruit	蓝莓	🫐
+fruit	西红柿	🍅
+fruit	黄瓜	🥒
+fruit	胡萝卜	🥕
+fruit	土豆	🥔
+fruit	白菜	🥬
+fruit	青椒	🫑
+fruit	玉米	🌽
+fruit	南瓜	🎃
+fruit	辣椒	🌶️
+fruit	大蒜	🧄
+fruit	洋葱	🧅
+fruit	蘑菇	🍄
+fruit	豌豆	🫛
+fruit	茄子	🍆
+fruit	牛油果	🥑
+fruit	火龙果
+fruit	哈密瓜
+fruit	西柚
+fruit	芹菜
+fruit	韭菜
+fruit	芥菜
+fruit	菠菜
+fruit	生菜
+fruit	油菜
+fruit	冬瓜
+fruit	丝瓜
+fruit	苦瓜
+fruit	莲藕
+fruit	竹笋
+fruit	红枣
+fruit	山楂
+fruit	李子
+fruit	杏子
+fruit	柚子
+fruit	柑橘
+fruit	水果
+fruit	蔬菜
+fruit	果汁
+fruit	果酱
+fruit	果核
+food	米饭	🍚
+food	面条	🍜
+food	包子	🥟
+food	饺子	🥟
+food	面包	🍞
+food	蛋糕	🎂
+food	牛奶	🥛
+food	鸡蛋	🥚
+food	豆腐	🍲
+food	酸奶	🥛
+food	豆浆	🥛
+food	汉堡	🍔
+food	披萨	🍕
+food	薯条	🍟
+food	饼干	🍪
+food	巧克力	🍫
+food	冰淇淋	🍦
+food	糖果	🍬
+food	奶茶	🧋
+food	烤肉	🍖
+food	汤圆	🍡
+food	月饼	🥮
+food	火锅	🍲
+food	寿司	🍣
+food	炒饭	🍚
+food	炒面
+food	炒菜
+food	米粉
+food	面粉
+food	红烧肉
+food	青菜汤
+food	鸡汤
+food	牛肉
+food	猪肉
+food	鱼肉
+food	羊肉
+food	鸡肉
+food	虾仁
+food	肉丸
+food	味道
+food	美味
+food	好吃
+food	可口
+food	新鲜
+food	清淡
+food	油腻
+food	香味
+food	咸味
+food	甜味
+food	辣味
+food	酸味
+food	苦味
+food	煎蛋
+food	炖汤
+food	烧菜
+food	蒸饭
+food	卤肉
+food	炸鸡
+food	午饭
+food	晚饭
+school	学校	🏫
+school	老师	👩‍🏫
+school	同学	👫
+school	黑板	⬛
+school	课本	📖
+school	作业	📝
+school	考试	📝
+school	铅笔盒	✏️
+school	教室	🏫
+school	操场	⚽
+school	图书馆	📚
+school	幼儿园	🏫
+school	数学	🔢
+school	英语	🔤
+school	音乐	🎵
+school	美术	🎨
+school	体育	🏃
+school	上学	🎒
+school	放学	🏫
+school	上课	🔔
+school	下课	🔔
+school	校长	👨‍🏫
+school	小学生
+school	班长
+school	班级
+school	同桌
+school	朋友
+school	礼貌
+school	纪律
+school	认真
+school	努力
+school	聪明
+school	创造
+school	创新
+school	知识
+school	文字
+school	单词
+school	句子
+school	课文
+school	课堂
+school	课程
+school	试卷
+school	成绩
+school	作文
+school	阅读
+school	朗读
+school	背诵
+school	默写
+school	复习
+school	预习
+school	练习
+school	答案
+school	问题
+school	科学
+school	历史
+school	地理
+school	化学
+school	物理
+school	幼儿
+school	教育

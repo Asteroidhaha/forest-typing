@@ -1,0 +1,701 @@
+# theme	字	emoji
+body	口	👄
+body	手	✋
+body	耳	👂
+body	眼	👁️
+body	头	🧑
+body	心	❤️
+body	牙	🦷
+body	鼻	👃
+body	脚	🦶
+body	腿	🦵
+body	舌	👅
+body	双	👐
+body	臂	💪
+body	脸	😊
+body	指
+body	肘
+body	肩
+body	背
+body	胸
+body	腰
+body	脖
+body	喉
+body	骨
+body	肌
+body	肤
+body	汗
+body	泪
+body	痛
+body	颈
+body	腕
+body	踝
+body	趾
+body	跟
+body	掌
+body	齿
+body	额
+body	肺
+body	肝
+body	胃
+body	肠
+body	脑
+body	胖
+body	瘦
+body	高
+body	矮
+body	弱
+body	健
+body	累
+body	伤
+body	疤
+family	爸	👨
+family	妈	👩
+family	哥	👦
+family	姐	👧
+family	弟	👦
+family	妹	👧
+family	爷	👴
+family	奶	👵
+family	人
+family	叔
+family	姑
+family	姨
+family	舅
+family	婆
+family	公
+family	儿
+family	女
+family	子
+family	孙
+family	夫
+family	妻
+family	母
+family	父
+family	兄
+family	嫂
+family	甥
+family	侄
+family	亲
+family	家
+family	户
+family	妆
+family	岳
+family	姆
+family	婶
+family	伯
+family	辈
+family	娃
+family	童
+family	表
+family	堂
+animals	兔	🐰
+animals	羊	🐑
+animals	马	🐴
+animals	牛	🐮
+animals	鸟	🐦
+animals	猫	🐱
+animals	狗	🐶
+animals	猪	🐷
+animals	鱼	🐟
+animals	虎	🐯
+animals	象	🐘
+animals	熊	🐻
+animals	鸡	🐔
+animals	鸭	🦆
+animals	鹅	🦢
+animals	猴	🐵
+animals	蛇	🐍
+animals	龙	🐉
+animals	狮	🦁
+animals	鹿	🦌
+animals	狼	🐺
+animals	蛙	🐸
+animals	蝶	🦋
+animals	蜂	🐝
+animals	蚁	🐜
+animals	虫	🐛
+animals	鼠	🐭
+animals	鲸	🐳
+animals	鲨	🦈
+animals	蟹	🦀
+animals	虾	🦐
+animals	贝	🐚
+animals	龟	🐢
+animals	鹰	🦅
+animals	狐	🦊
+animals	蚊	🦟
+animals	鳄	🐊
+animals	兽
+animals	雀
+animals	豹
+animals	猿
+animals	鸽
+animals	鸦
+animals	蚕
+animals	蝇
+animals	蝉
+animals	驴
+animals	骡
+animals	雁
+animals	雕
+animals	犬
+animals	豚
+animals	鲤
+animals	蟒
+animals	鳗
+animals	蚌
+animals	螺
+animals	蛤
+animals	鲶
+animals	壮
+plants	树	🌳
+plants	叶	🍂
+plants	花	🌸
+plants	草	🌱
+plants	竹	🎋
+plants	松	🌲
+plants	柳	🌳
+plants	兰	🌷
+plants	菊	🌼
+plants	荷	🪷
+plants	根
+plants	茎
+plants	枝
+plants	芽
+plants	苗
+plants	林
+plants	木
+plants	柏
+plants	杉
+plants	枫
+plants	杨
+plants	梅
+plants	莲
+plants	藤
+plants	刺
+plants	穗
+plants	麦
+plants	稻
+plants	禾
+plants	苇
+plants	棵
+plants	朵
+plants	瓣
+plants	蕾
+plants	藻
+plants	苔
+plants	菌
+plants	籽
+plants	桑
+plants	萌
+plants	蔓
+plants	丛
+plants	蒂
+plants	蕊
+plants	庄
+nature	山	⛰️
+nature	水	💧
+nature	火	🔥
+nature	日	☀️
+nature	月	🌙
+nature	星	⭐
+nature	云	☁️
+nature	雨	🌧️
+nature	雪	❄️
+nature	风	💨
+nature	雷	⛈️
+nature	电	⚡
+nature	冰	🧊
+nature	河	🏞️
+nature	湖	🏞️
+nature	海	🌊
+nature	岛	🏝️
+nature	虹	🌈
+nature	霜
+nature	露
+nature	雾
+nature	江
+nature	泉
+nature	潭
+nature	浪
+nature	波
+nature	滩
+nature	沙
+nature	石
+nature	岩
+nature	峰
+nature	谷
+nature	坡
+nature	洲
+nature	陆
+nature	地
+nature	天
+nature	尘
+nature	烟
+nature	焰
+nature	阳
+nature	阴
+nature	晴
+nature	霞
+nature	矿
+nature	礁
+nature	溪
+nature	潮
+nature	沼
+nature	泽
+nature	洼
+nature	坑
+nature	漠
+nature	原
+nature	野
+nature	丘
+nature	陵
+nature	岭
+nature	崖
+nature	洞
+numbers	一	1️⃣
+numbers	二	2️⃣
+numbers	三	3️⃣
+numbers	四	4️⃣
+numbers	五	5️⃣
+numbers	六	6️⃣
+numbers	七	7️⃣
+numbers	八	8️⃣
+numbers	九	9️⃣
+numbers	十	🔟
+numbers	百
+numbers	千
+numbers	万
+numbers	亿
+numbers	零
+numbers	两
+numbers	半
+numbers	对
+numbers	多
+numbers	少
+numbers	几
+numbers	第
+numbers	单
+numbers	倍
+numbers	元
+numbers	个
+numbers	率
+numbers	序
+numbers	码
+numbers	计
+numbers	算
+numbers	加
+numbers	减
+numbers	乘
+numbers	除
+numbers	等
+numbers	连
+numbers	排
+numbers	位
+numbers	桩
+position	上	⬆️
+position	下	⬇️
+position	左	⬅️
+position	右	➡️
+position	前
+position	后
+position	里
+position	外
+position	中
+position	内
+position	东
+position	西
+position	南
+position	北
+position	近
+position	远
+position	低
+position	深
+position	浅
+position	顶
+position	底
+position	边
+position	旁
+position	间
+position	央
+position	侧
+position	斜
+position	横
+position	竖
+position	正
+position	反
+position	周
+position	围
+position	环
+position	绕
+position	圈
+position	角
+position	界
+position	端
+position	状
+verbs	走	🚶
+verbs	跑	🏃
+verbs	跳	🤸
+verbs	飞	✈️
+verbs	游	🏊
+verbs	骑	🚴
+verbs	抱	🤗
+verbs	拍	👏
+verbs	哭	😢
+verbs	笑	😄
+verbs	唱	🎤
+verbs	看	👀
+verbs	听	👂
+verbs	写	✍️
+verbs	画	🎨
+verbs	读	📖
+verbs	喝	🥤
+verbs	吃	🍚
+verbs	睡	😴
+verbs	坐
+verbs	站
+verbs	躺
+verbs	爬
+verbs	滑
+verbs	推
+verbs	拉
+verbs	提
+verbs	举
+verbs	扔
+verbs	接
+verbs	抓
+verbs	握
+verbs	捏
+verbs	摸
+verbs	打
+verbs	踢
+verbs	踩
+verbs	蹦
+verbs	叫
+verbs	喊
+verbs	说
+verbs	讲
+verbs	问
+verbs	答
+verbs	闻
+verbs	闯
+verbs	念
+verbs	做
+verbs	拿
+verbs	放
+verbs	收
+verbs	藏
+verbs	找
+verbs	给
+verbs	送
+verbs	买
+verbs	卖
+verbs	借
+verbs	换
+verbs	穿
+verbs	脱
+verbs	戴
+verbs	洗
+verbs	擦
+verbs	扫
+verbs	倒
+verbs	煮
+verbs	炒
+verbs	烤
+verbs	切
+verbs	咬
+verbs	吸
+verbs	醒
+verbs	躲
+verbs	追
+verbs	逃
+verbs	抢
+verbs	让
+verbs	帮
+verbs	救
+colors	红	🔴
+colors	橙	🟠
+colors	黄	🟡
+colors	绿	🟢
+colors	蓝	🔵
+colors	紫	🟣
+colors	黑	⚫
+colors	白	⚪
+colors	粉	🩷
+colors	棕	🟤
+colors	彩	🌈
+colors	灰
+colors	金
+colors	银
+colors	青
+colors	色
+colors	艳
+colors	亮
+colors	暗
+colors	鲜
+colors	浓
+colors	淡
+colors	斑
+colors	杂
+colors	纯
+colors	染
+colors	涂
+colors	调
+colors	靛
+colors	装
+things	椅	🪑
+things	窗	🪟
+things	门	🚪
+things	灯	💡
+things	钟	🕐
+things	伞	☂️
+things	包	🎒
+things	书	📖
+things	笔	✏️
+things	尺	📏
+things	勺	🥄
+things	碗	🥣
+things	盘	🍽️
+things	杯	☕
+things	箱	📦
+things	镜	🪞
+things	锅	🍲
+things	篮	🧺
+things	锁	🔒
+things	车	🚗
+things	船	🚢
+things	球	⚽
+things	鞋	👟
+things	帽	🧢
+things	衣	👕
+things	裤	👖
+things	袜	🧦
+things	棋	♟️
+things	琴	🎹
+things	鼓	🥁
+things	盒	📦
+things	帆	⛵
+things	锚	⚓
+things	梯	🪜
+things	锤	🔨
+things	桌
+things	墙
+things	刀
+things	叉
+things	壶
+things	瓶
+things	罐
+things	柜
+things	架
+things	梳
+things	巾
+things	毯
+things	枕
+things	被
+things	扇
+things	炉
+things	盆
+things	桶
+things	筐
+things	袋
+things	绳
+things	线
+things	针
+things	钉
+things	机
+things	牌
+things	笛
+things	网
+things	链
+things	轮
+things	胎
+things	翼
+things	秤
+things	铲
+things	钳
+time	时	⏰
+time	早	🌅
+time	晚	🌙
+time	午	☀️
+time	春	🌸
+time	夏	☀️
+time	秋	🍂
+time	冬	❄️
+time	秒
+time	年
+time	今
+time	昨
+time	明
+time	晨
+time	暮
+time	旦
+time	夕
+time	刻
+time	点
+time	历
+time	旬
+time	季
+time	岁
+time	龄
+time	久
+time	常
+time	永
+time	床
+time	初
+time	末
+time	终
+time	始
+time	曾
+time	将
+time	过
+time	去
+time	来
+time	期
+time	阵
+time	瞬
+time	昼
+time	宵
+time	闲
+time	忙
+time	晓
+fruit	果	🍎
+fruit	梨	🍐
+fruit	桃	🍑
+fruit	橘	🍊
+fruit	瓜	🍈
+fruit	菜	🥬
+fruit	豆	🫘
+fruit	蒜	🧄
+fruit	菇	🍄
+fruit	椰	🥥
+fruit	汁	🧃
+fruit	李
+fruit	杏
+fruit	枣
+fruit	柿
+fruit	柚
+fruit	葱
+fruit	姜
+fruit	椒
+fruit	瓤
+fruit	芋
+fruit	薯
+fruit	芹
+fruit	笋
+fruit	藕
+fruit	柑
+fruit	莓
+fruit	韭
+fruit	芥
+fruit	葵
+fruit	菱
+fruit	核
+fruit	仁
+fruit	酱
+fruit	渣
+fruit	粟
+fruit	蔬
+fruit	粒
+fruit	秧
+fruit	园
+fruit	熟
+fruit	生
+fruit	甜
+fruit	酸
+fruit	撞
+food	饭	🍚
+food	面	🍜
+food	粥	🥣
+food	汤	🍲
+food	饺	🥟
+food	糖	🍬
+food	辣	🌶️
+food	肉	🍖
+food	蛋	🥚
+food	茶	🍵
+food	饼	🥞
+food	糕	🍰
+food	拌
+food	盐
+food	油
+food	醋
+food	咸
+food	苦
+food	香
+food	臭
+food	涩
+food	乳
+food	酥
+food	脆
+food	软
+food	硬
+food	烫
+food	凉
+food	热
+food	冷
+food	馅
+food	米
+food	餐
+food	煎
+food	炖
+food	烧
+food	蒸
+food	卤
+food	炸
+food	烹
+food	厨
+food	厅
+food	馆
+food	味
+food	爽
+school	学	🎓
+school	校	🏫
+school	课	📚
+school	本	📓
+school	纸	📄
+school	字	✍️
+school	考	📝
+school	教	👩‍🏫
+school	友	🤝
+school	操	🤸
+school	体	🏃
+school	美	🎨
+school	班
+school	词
+school	句
+school	篇
+school	章
+school	页
+school	册
+school	棒
+school	试
+school	题
+school	识
+school	认
+school	师
+school	习
+school	同
+school	伴
+school	队
+school	组
+school	员
+school	礼
+school	貌
+school	纪
+school	律
+school	育
+school	智
+school	德
+school	劳
+school	艺
+school	术
+school	创
+school	科
+school	史
+school	理
+school	化
+school	语
+school	文
+school	英
+school	幼

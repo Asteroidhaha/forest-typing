@@ -85,12 +85,134 @@ def build_english() -> list:
     return rows
 
 
+def read_themed_lines(path: pathlib.Path) -> list:
+    """读取 `主题key<TAB>条目<TAB>emoji` 三列文本，emoji 列可省略。"""
+    rows = []
+    with path.open(encoding="utf-8-sig") as fh:
+        for lineno, raw in enumerate(fh, 1):
+            line = raw.rstrip("\n")
+            if not line.strip() or line.startswith("#"):
+                continue
+            parts = line.split("\t")
+            if len(parts) == 2:
+                theme, text = parts
+                emoji = ""
+            elif len(parts) == 3:
+                theme, text, emoji = parts
+            else:
+                sys.exit(f"{path.name} 第 {lineno} 行应有 2 或 3 列，实际 {len(parts)} 列: {line!r}")
+            rows.append((theme.strip(), text.strip(), emoji.strip(), lineno))
+    return rows
+
+
+ZH_THEMES = (
+    "body", "family", "animals", "plants", "nature", "numbers", "position",
+    "verbs", "colors", "things", "time", "fruit", "food", "school",
+)
+
+# 每主题精确配额。脚本必须逐主题校验 —— 只校验总数的话，把某行主题名
+# 打错、或在两个主题间挪错条目，只要总数不变就会静默通过，而 levels.js
+# 的孤儿告警只是软警告不会中断。
+ZH_CHAR_QUOTA = {
+    "body": 50, "family": 40, "animals": 60, "plants": 45, "nature": 60,
+    "numbers": 40, "position": 40, "verbs": 80, "colors": 30, "things": 70,
+    "time": 45, "fruit": 45, "food": 45, "school": 50,
+}
+ZH_WORD_QUOTA = {
+    "body": 55, "family": 55, "animals": 60, "plants": 55, "nature": 60,
+    "numbers": 50, "position": 50, "verbs": 70, "colors": 45, "things": 70,
+    "time": 55, "fruit": 55, "food": 60, "school": 60,
+}
+
+
+def check_quota(name: str, rows: list, quota: dict) -> None:
+    counted = {}
+    for row in rows:
+        counted[row["t"]] = counted.get(row["t"], 0) + 1
+    for theme in quota:
+        actual = counted.get(theme, 0)
+        if actual != quota[theme]:
+            sys.exit(f"{name} 主题 {theme!r} 应为 {quota[theme]} 条，实际 {actual} 条")
+    total = sum(quota.values())
+    if len(rows) != total:
+        sys.exit(f"{name} 合计应为 {total} 条，实际 {len(rows)} 条")
+
+
+def build_chinese(path: pathlib.Path, quota: dict, is_word: bool) -> list:
+    from pypinyin import pinyin, lazy_pinyin, Style
+
+    rows = []
+    seen = set()
+    for theme, text, emoji, lineno in read_themed_lines(path):
+        if theme not in ZH_THEMES:
+            sys.exit(f"{path.name} 第 {lineno} 行主题非法: {theme!r}（合法值见 ZH_THEMES）")
+        if text in seen:
+            sys.exit(f"{path.name} 第 {lineno} 行条目重复: {text!r}")
+        seen.add(text)
+
+        # 强制 NFC 预组合：js/core/pinyin.js 的 TONE_MAP 键是预组合字符，
+        # 若拼音以 NFD（基字符 + 组合声调符）形式落盘，声调将无法剥离。
+        toned = unicodedata.normalize(
+            "NFC", "".join(x[0] for x in pinyin(text, style=Style.TONE))
+        )
+        keys = "".join(lazy_pinyin(text, v_to_u=False))
+        if not keys.isascii() or not keys.isalpha():
+            sys.exit(f"{path.name} 第 {lineno} 行拼音含非法字符: {text!r} -> {keys!r}")
+
+        if is_word:
+            difficulty = 2 if len(text) <= 2 else 3
+        else:
+            difficulty = 1 if len(keys) <= 3 else (2 if len(keys) <= 5 else 3)
+
+        rows.append({"h": text, "p": toned, "k": keys, "e": emoji, "t": theme, "d": difficulty})
+
+    check_quota(path.name, rows, quota)
+    return rows
+
+
+PINYIN_CATEGORIES = ("shengmu", "yunmu", "zhengti")
+
+
+def build_pinyin_basics() -> list:
+    """读取 `分类<TAB>音节`，分类须为 shengmu / yunmu / zhengti 之一。"""
+    path = CORPUS / "zh-pinyin.txt"
+    out = []
+    seen = set()
+    for lineno, raw in enumerate(path.read_text(encoding="utf-8-sig").splitlines(), 1):
+        line = raw.rstrip()
+        if not line.strip() or line.startswith("#"):
+            continue
+        parts = line.split("\t")
+        if len(parts) != 2:
+            sys.exit(f"zh-pinyin.txt 第 {lineno} 行应有 2 列，实际 {len(parts)} 列: {line!r}")
+        category, syllable = (p.strip() for p in parts)
+        if category not in PINYIN_CATEGORIES:
+            sys.exit(f"zh-pinyin.txt 第 {lineno} 行分类非法: {category!r}")
+        if not syllable.isascii() or not syllable.isalpha():
+            sys.exit(f"zh-pinyin.txt 第 {lineno} 行音节含非法字符: {syllable!r}（ü 请写作 v）")
+        if syllable in seen:
+            sys.exit(f"zh-pinyin.txt 第 {lineno} 行音节重复: {syllable!r}")
+        seen.add(syllable)
+        out.append({"s": syllable, "t": category})
+    return out
+
+
 def main() -> None:
     print("生成英文词库…")
     english = build_english()
     if len(english) != 800:
         sys.exit(f"英文词库应为 800 条，实际 {len(english)} 条")
     emit("en-words.js", "enWords", english)
+
+    print("生成拼音基础…")
+    emit("zh-pinyin.js", "zhPinyin", build_pinyin_basics())
+
+    print("生成中文单字…")
+    emit("zh-chars.js", "zhChars", build_chinese(CORPUS / "zh-chars.txt", ZH_CHAR_QUOTA, is_word=False))
+
+    print("生成中文词语…")
+    emit("zh-words.js", "zhWords", build_chinese(CORPUS / "zh-words.txt", ZH_WORD_QUOTA, is_word=True))
+
     print("完成。")
 
 
