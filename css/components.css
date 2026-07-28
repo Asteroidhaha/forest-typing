@@ -132,7 +132,8 @@
 .fox-flame { color: var(--persimmon); font-weight: 700; }
 
 /* ── 星星与关卡 ──────────────────────── */
-.stars { color: var(--star); font-size: 32px; letter-spacing: 0.1em; }
+/* 结算屏专用，是全屏最大的元素，撑起"你做到了"的高光时刻 */
+.stars { color: var(--star); font-size: 60px; letter-spacing: 0.1em; }
 
 .flying-star {
   position: fixed;
@@ -169,6 +170,16 @@
 .level-card .lv-icon { font-size: 28px; }
 .level-card .lv-stars { color: var(--star); }
 
+/* 关卡分组标题：把长网格拆成几段可理解的小节，跨所有列 */
+.level-group-heading {
+  grid-column: 1 / -1;
+  color: var(--ink-soft);
+  font-size: 14px;
+  font-weight: 700;
+  margin-top: var(--gap-sm);
+}
+.level-group-heading:first-child { margin-top: 0; }
+
 /* ── 成绩面板 ────────────────────────── */
 .text-link {
   border: none;
@@ -191,9 +202,30 @@
   align-items: center;
   justify-content: center;
   flex: 1;
+  min-height: 0;
   width: 100%;
   gap: var(--gap-xl);
 }
+
+/* 学习线选择视图（狐狸问候 + 两张大卡片）与关卡列表视图二选一显示。
+   两者都显式声明 display:flex，specificity 比 [hidden] 的 UA 默认规则高，
+   必须再加一条 [hidden] 覆盖，否则 hidden 属性会被"架空"、两块视图同时占位。 */
+#track-picker-view { display: flex; flex-direction: column; align-items: center; gap: var(--gap-xl); }
+#track-picker-view[hidden] { display: none; }
+
+#level-view {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--gap-sm);
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+#level-view[hidden] { display: none; }
+
+#btn-track-back { align-self: flex-start; }
 
 .home-hero { display: flex; flex-direction: column; align-items: center; gap: var(--gap-sm); }
 .home-fox { font-size: 64px; }
@@ -231,3 +263,63 @@
 .track-card[data-track="en"] .tc-icon { background: var(--moss-soft); }
 .track-card[data-track="zh"]:hover { border-color: var(--persimmon); }
 .track-card[data-track="en"]:hover { border-color: var(--moss); }
+
+/* ── 结算屏 ─────────────────────────── */
+.result-main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  width: 100%;
+}
+
+.result-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--gap-sm);
+  width: 100%;
+  max-width: 420px;
+}
+
+.result-fox { font-size: 56px; animation: drop-in var(--dur-drop) var(--ease-bounce); }
+
+.result-level { color: var(--ink-soft); font-size: 14px; }
+.result-level:empty { display: none; }
+
+.result-praise { font-size: 26px; font-weight: 700; color: var(--ink); }
+
+#result-new-items { display: flex; flex-wrap: wrap; gap: var(--gap-xs); justify-content: center; }
+.result-new-heading { width: 100%; font-weight: 600; color: var(--ink); margin-bottom: var(--gap-xs); }
+
+.result-divider { width: 100%; max-width: 260px; border-top: 1px solid var(--border); margin: var(--gap-xs) 0; }
+
+.result-detail { color: var(--ink-soft); font-size: 13px; }
+
+.result-actions { display: flex; gap: var(--gap-md); margin-top: var(--gap-xs); }
+
+.btn-primary {
+  background: var(--moss);
+  color: var(--surface);
+  border: none;
+  border-radius: var(--radius-md);
+  padding: var(--gap-sm) var(--gap-xl);
+  font-family: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--shadow-soft);
+}
+.btn-primary:hover { box-shadow: var(--shadow-lift); }
+
+.btn-secondary {
+  background: var(--surface);
+  color: var(--ink-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: var(--gap-sm) var(--gap-lg);
+  font-family: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}

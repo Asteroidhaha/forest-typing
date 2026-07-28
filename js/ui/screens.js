@@ -29,6 +29,24 @@
     return '⭐'.repeat(count) + '☆'.repeat(Math.max(0, 3 - count));
   }
 
+  // 关卡分组标题文案。同一 track 下按 level.stage 分段展示，把长网格拆成可理解的小节。
+  // words 在中英文两条线含义不同，映射时要按 track 区分。
+  const STAGE_LABELS = {
+    zh: { pinyin: '拼音基础', chars: '看汉字打拼音', words: '看词语打拼音' },
+    en: { keys: '认键位', words: '主题单词' }
+  };
+
+  function stageLabel(track, stage) {
+    return (STAGE_LABELS[track] && STAGE_LABELS[track][stage]) || '';
+  }
+
+  function buildStageHeading(label) {
+    const heading = document.createElement('div');
+    heading.className = 'level-group-heading';
+    heading.textContent = label;
+    return heading;
+  }
+
   function buildLevelCard(level, progress, onPick) {
     const best = (progress[level.id] && progress[level.id].best) || 0;
     const isUnlocked = FT.Levels.isUnlocked(level, progress);
@@ -63,20 +81,61 @@
     if (!list) { return; }
     list.innerHTML = '';
     const safeProgress = progress || {};
-    (levels || []).forEach((level) => list.appendChild(buildLevelCard(level, safeProgress, onPick)));
+    let lastStage = null;
+    (levels || []).forEach((level) => {
+      if (!level) { return; }
+      if (level.stage !== lastStage) {
+        lastStage = level.stage;
+        const label = stageLabel(track, level.stage);
+        if (label) { list.appendChild(buildStageHeading(label)); }
+      }
+      list.appendChild(buildLevelCard(level, safeProgress, onPick));
+    });
   }
 
+  // 进入某条学习线的关卡列表：隐藏首页的学习线选择视图，显示对应 track 的关卡网格。
+  // 与 showTrackPicker() 相对，一去一回。
   function showTrack(track) {
+    const pickerView = document.getElementById('track-picker-view');
+    const levelView = document.getElementById('level-view');
+    if (pickerView) { pickerView.hidden = true; }
+    if (levelView) { levelView.hidden = false; }
     ['en', 'zh'].forEach((key) => {
       const node = document.getElementById('level-list-' + key);
       if (node) { node.hidden = key !== track; }
     });
   }
 
+  // 从关卡列表退回首页的学习线选择视图（狐狸问候 + 拼音岛/字母林 两张卡片）。
+  // 供"← 换一条路"入口绑定。
+  function showTrackPicker() {
+    const pickerView = document.getElementById('track-picker-view');
+    const levelView = document.getElementById('level-view');
+    if (pickerView) { pickerView.hidden = false; }
+    if (levelView) { levelView.hidden = true; }
+  }
+
+  // 星级对应的鼓励语。绝不出现 0 星（由 FT.Session.stars() 保证最低返回 1），
+  // 这里同样兜底到 1 星文案，避免非法 stars 值导致空白。
+  const STAR_PRAISE = { 3: '太棒了！', 2: '真不错！', 1: '你做到了！' };
+
+  function praiseFor(stars) {
+    return STAR_PRAISE[stars] || STAR_PRAISE[1];
+  }
+
+  // payload = { stars, accuracy, newItems, maxCombo, kpm, levelTitle }
+  // levelTitle：本关标题（如"常见词 一 · 入门"），用于结算屏顶部展示"刚打完哪一关"；
+  // 缺省时该行留空不显示。kpm 每分钟正确按键数，仅展示、不参与星级计算。
   function renderResult(payload) {
     if (!payload) { return; }
     const starsNode = document.getElementById('result-stars');
     if (starsNode) { starsNode.textContent = starText(payload.stars); }
+
+    const praiseNode = document.getElementById('result-praise');
+    if (praiseNode) { praiseNode.textContent = praiseFor(payload.stars); }
+
+    const levelNode = document.getElementById('result-level');
+    if (levelNode) { levelNode.textContent = payload.levelTitle || ''; }
 
     const detail = document.getElementById('result-detail');
     if (detail) {
@@ -94,6 +153,7 @@
     if (!newItems.length) { return; }
 
     const heading = document.createElement('div');
+    heading.className = 'result-new-heading';
     heading.textContent = '今天认识了 ' + newItems.length + ' 个新朋友！';
     list.appendChild(heading);
 
@@ -164,7 +224,7 @@
 
   window.FT = window.FT || {};
   window.FT.Screens = {
-    show, renderTopbar, renderLevels, showTrack, renderResult,
+    show, renderTopbar, renderLevels, showTrack, showTrackPicker, renderResult,
     renderStats, toggleStats, setImeWarning
   };
 })();
