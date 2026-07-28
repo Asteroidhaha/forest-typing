@@ -90,7 +90,7 @@ so	所以		sight2
 that	那个		sight2
 there	那里		sight2
 they	他们		sight2
-this	这个		sight2
+this	这个（近处的）		sight2
 too	也		sight2
 under	在下面		sight2
 want	想要		sight2
@@ -100,9 +100,9 @@ went	去了		sight2
 what	什么		sight2
 who	谁		sight2
 will	将要		sight2
-with	和		sight2
+with	跟…一起		sight2
 ask	问	❓	sight3
-fly	飞	🪰	sight3
+fly	飞	✈️	sight3
 give	给	🎁	sight3
 live	住	🏠	sight3
 old	老的	👴	sight3
@@ -187,7 +187,7 @@ tell	告诉		sight4
 their	他们的		sight4
 these	这些		sight4
 those	那些		sight4
-upon	在上面		sight4
+yes	是的		sight4
 us	我们		sight4
 use	使用		sight4
 very	非常		sight4
@@ -299,7 +299,7 @@ tea	茶	🍵	food
 coffee	咖啡	☕	food
 donut	甜甜圈	🍩	food
 bacon	培根	🥓	food
-icecream	冰淇淋	🍦	food
+waffle	华夫饼	🧇	food
 pancake	薄煎饼	🥞	food
 orange	橙色	🟠	colors
 purple	紫色	🟣	colors
@@ -317,6 +317,11 @@ bronze	古铜色	🥉	colors
 lime	青柠色	🟢	colors
 arrow	箭头	➡️	colors
 cross	十字	➕	colors
+button	扣子	🔘	colors
+bow	蝴蝶结	🎀	colors
+crown	皇冠	👑	colors
+sparkle	闪闪发光	✨	colors
+gem	宝石		colors
 oval	椭圆形		colors
 rectangle	长方形		colors
 hexagon	六边形		colors
@@ -343,14 +348,9 @@ dull	暗淡		colors
 colorful	多彩		colors
 plain	纯色		colors
 shade	色调		colors
-maroon	栗色		colors
-teal	蓝绿色		colors
-cyan	青色		colors
-violet	紫罗兰色		colors
-indigo	靛蓝色		colors
-amber	琥珀色		colors
-ivory	象牙白		colors
-tan	棕褐色		colors
+spot	斑点		colors
+zigzag	之字形		colors
+flat	平的		colors
 six	六	6️⃣	numbers
 seven	七	7️⃣	numbers
 eight	八	8️⃣	numbers
@@ -399,8 +399,8 @@ tonight	今晚		numbers
 weekend	周末		numbers
 holiday	假期		numbers
 season	季节		numbers
-century	世纪		numbers
-decade	十年		numbers
+pair	一对		numbers
+half	一半		numbers
 eye	眼睛	👁️	body
 ear	耳朵	👂	body
 nose	鼻子	👃	body
@@ -445,9 +445,9 @@ sister	姐妹		body
 brother	兄弟		body
 uncle	叔叔		body
 aunt	阿姨		body
-cousin	表兄弟姐妹		body
-nephew	侄子		body
-niece	侄女		body
+twin	双胞胎		body
+tummy	肚子		body
+nail	指甲		body
 husband	丈夫		body
 wife	妻子		body
 parent	父母		body
@@ -779,6 +779,12 @@ disappointed	失望	😞	feelings
 frustrated	沮丧	😤	feelings
 playful	爱玩	😜	feelings
 gentle	温柔	🕊️	feelings
+mad	发火	😡	feelings
+glad	高兴	😀	feelings
+upset	不开心	😥	feelings
+yucky	恶心	🤢	feelings
+great	感觉很棒	🌟	feelings
+fine	还好	🙂	feelings
 calm	平静		feelings
 curious	好奇		feelings
 safe	安全		feelings
@@ -786,18 +792,12 @@ comfortable	舒服		feelings
 anxious	焦虑		feelings
 relaxed	放松		feelings
 delighted	愉快		feelings
-ashamed	羞愧		feelings
-guilty	内疚		feelings
-hopeful	有希望		feelings
 peaceful	安宁		feelings
-content	满足		feelings
 miserable	很难受		feelings
 grumpy	爱发脾气		feelings
 cranky	闹脾气		feelings
 friendly	友好		feelings
 patient	有耐心		feelings
-stubborn	固执		feelings
 confident	自信		feelings
-eager	渴望		feelings
 thrilled	激动		feelings
 love	喜爱		feelings
