@@ -2369,9 +2369,11 @@ git commit -m "feat: 添加字频覆盖校验脚本与英文键位关数据"
   --f-r-pinky: #F48FB1;
   --f-thumb: #A8C296;
 
-  /* 字体 */
-  --font-round: ui-rounded, "SF Pro Rounded", "Avenir Next Rounded",
-                "Yuanti SC", "圆体-简", "Hiragino Maru Gothic ProN",
+  /* 字体。栈首绝不能放 ui-rounded / SF Pro Rounded / Avenir Next Rounded ——
+     Chrome 把 ui-rounded 当作合法 generic family 解析到默认字体（该字体覆盖
+     中文），匹配在第一项即成功，永远不会 fall through 到 Yuanti SC，整条栈
+     被堵死，中文会渲染成常规黑体。实测 Yuanti SC 在 Chrome 生效且圆润清晰。 */
+  --font-round: "Yuanti SC", "圆体-简", "Hiragino Maru Gothic ProN",
                 "PingFang SC", "Microsoft YaHei", sans-serif;
 
   /* 间距 */

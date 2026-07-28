@@ -135,12 +135,17 @@ type-practice/
 ### 4.3 字体
 
 ```css
---font-round: ui-rounded, "SF Pro Rounded", "Avenir Next Rounded",
-              "Yuanti SC", "圆体-简", "Hiragino Maru Gothic ProN",
+--font-round: "Yuanti SC", "圆体-简", "Hiragino Maru Gothic ProN",
               "PingFang SC", "Microsoft YaHei", sans-serif;
 ```
 
-`ui-rounded` 在 macOS 上映射到 SF Pro Rounded，中文回落到系统圆体。全部为系统字体，离线可用。
+全部为系统字体，离线可用。
+
+> **栈首不得放 `ui-rounded` / `SF Pro Rounded` / `Avenir Next Rounded`。** 最初的字体栈以这三项开头，导致中文在 Chrome 里渲染成常规黑体。原因不是 Chrome 不认识 `ui-rounded`，而是它把该词当作**合法的 generic family** 解析并映射到默认字体（该字体覆盖中文），匹配在第一项就成功，因此**永远不会 fall through** 到后面的 `Yuanti SC`。
+>
+> 实测结论（Chrome / macOS）：`ui-rounded`、`SF Pro Rounded`、`SF Compact Rounded`、`Avenir Next Rounded` 全部无效；`Yuanti SC`、`HanziPen SC`、`Hiragino Maru Gothic ProN` 生效。
+>
+> 选 `Yuanti SC`（圆体）而非 `HanziPen SC`（翩翩手写体）：后者更"手绘"，但笔画细、结构松散。对正在学认字的 6 岁儿童，**字形的清晰可辨比个性更重要** —— 手绘感由版式、配色与插画元素承载，不由损害识读的字体承载。
 
 ### 4.4 动效
 
