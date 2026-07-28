@@ -151,6 +151,9 @@
   max-width: 900px;
   overflow-y: auto;
 }
+/* 同上：class 的 display:grid 会架空 [hidden] 的 UA 默认规则，
+   导致切换学习线时两条 track 的关卡网格同时占位显示。 */
+.level-grid[hidden] { display: none; }
 
 .level-card {
   background: var(--surface);
