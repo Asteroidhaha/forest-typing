@@ -22,7 +22,8 @@
   padding: var(--gap-xs) var(--gap-sm);
   cursor: pointer;
   font-family: inherit;
-  font-size: 15px;
+  font-size: 18px;
+  line-height: 1;
 }
 
 /* ── 输入法横幅 ──────────────────────── */
@@ -169,7 +170,6 @@
 
 /* ── 成绩面板 ────────────────────────── */
 .text-link {
-  margin-top: auto;
   border: none;
   background: none;
   color: var(--ink-soft);
@@ -184,7 +184,21 @@
 .stat-row .stat-value { color: var(--moss-deep); font-weight: 700; }
 
 /* ── 首页大入口 ──────────────────────── */
-.track-picker { display: flex; gap: var(--gap-lg); margin-top: var(--gap-xl); }
+.home-main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  width: 100%;
+  gap: var(--gap-xl);
+}
+
+.home-hero { display: flex; flex-direction: column; align-items: center; gap: var(--gap-sm); }
+.home-fox { font-size: 64px; }
+.home-greet { color: var(--ink); font-size: 20px; font-weight: 600; }
+
+.track-picker { display: flex; gap: var(--gap-lg); }
 
 .track-card {
   width: 260px;
@@ -200,6 +214,19 @@
 }
 
 .track-card:hover { box-shadow: var(--shadow-lift); }
-.track-card .tc-icon { font-size: 64px; }
+.track-card .tc-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  font-size: 64px;
+}
 .track-card .tc-name { font-size: 24px; font-weight: 700; margin-top: var(--gap-sm); }
 .track-card .tc-sub { color: var(--ink-soft); margin-top: var(--gap-xs); }
+
+.track-card[data-track="zh"] .tc-icon { background: var(--persimmon-soft); }
+.track-card[data-track="en"] .tc-icon { background: var(--moss-soft); }
+.track-card[data-track="zh"]:hover { border-color: var(--persimmon); }
+.track-card[data-track="en"]:hover { border-color: var(--moss); }

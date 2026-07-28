@@ -23,22 +23,28 @@
     <span id="daily-progress">今日 0/3</span>
     <button id="btn-mute" class="icon-btn" type="button">🔊</button>
   </div>
-  <div class="track-picker">
-    <button class="track-card" type="button" data-track="zh">
-      <div class="tc-icon">🏮</div>
-      <div class="tc-name">拼音岛</div>
-      <div class="tc-sub">看汉字，打拼音</div>
-    </button>
-    <button class="track-card" type="button" data-track="en">
-      <div class="tc-icon">🌿</div>
-      <div class="tc-name">字母林</div>
-      <div class="tc-sub">认键位，打单词</div>
-    </button>
+  <div class="home-main">
+    <div class="home-hero">
+      <div class="home-fox">🦊</div>
+      <div class="home-greet">一起来打字吧！</div>
+    </div>
+    <div class="track-picker">
+      <button class="track-card" type="button" data-track="zh">
+        <div class="tc-icon">🏮</div>
+        <div class="tc-name">拼音岛</div>
+        <div class="tc-sub">看汉字，打拼音</div>
+      </button>
+      <button class="track-card" type="button" data-track="en">
+        <div class="tc-icon">🌿</div>
+        <div class="tc-name">字母林</div>
+        <div class="tc-sub">认键位，打单词</div>
+      </button>
+    </div>
+    <div id="level-list-zh" class="level-grid" hidden></div>
+    <div id="level-list-en" class="level-grid" hidden></div>
+    <button id="btn-stats" class="text-link" type="button">看看我的成绩</button>
+    <div id="stats-panel" class="card" hidden></div>
   </div>
-  <div id="level-list-zh" class="level-grid" hidden></div>
-  <div id="level-list-en" class="level-grid" hidden></div>
-  <button id="btn-stats" class="text-link" type="button">看看我的成绩</button>
-  <div id="stats-panel" class="card" hidden></div>
 </section>
 
 <!-- 练习屏 -->

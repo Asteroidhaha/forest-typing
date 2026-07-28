@@ -35,8 +35,7 @@
   --f-thumb: #A8C296;
 
   /* 字体 */
-  --font-round: ui-rounded, "SF Pro Rounded", "Avenir Next Rounded",
-                "Yuanti SC", "圆体-简", "Hiragino Maru Gothic ProN",
+  --font-round: "Yuanti SC", "圆体-简", "Hiragino Maru Gothic ProN",
                 "PingFang SC", "Microsoft YaHei", sans-serif;
 
   /* 间距 */
