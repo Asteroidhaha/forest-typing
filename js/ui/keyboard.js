@@ -6,9 +6,10 @@
   // 高亮与指法提示都会失效 —— 那正是给 6 岁儿童的核心脚手架。
   const ROWS = ['qwertyuiop', "asdfghjkl;'", 'zxcvbnm,./'];
   const SHAKE_MS = 300;
-  const DOWN_MS = 120;
+  const DOWN_MS = 150; // 对齐 --dur-drop
 
   const keyNodes = Object.create(null);
+  const pulseTimers = Object.create(null);
   let hintNode = null;
   let currentNext = null;
 
@@ -34,6 +35,7 @@
   }
 
   function mount(container) {
+    currentNext = null;
     const board = document.createElement('div');
     board.className = 'keyboard';
 
@@ -65,7 +67,7 @@
     clearNext();
     if (hintNode) { hintNode.textContent = ''; }
     if (!ch) { return; }
-    const key = ch.toLowerCase();
+    const key = String(ch).toLowerCase();
     const node = keyNodes[key];
     if (node) {
       node.classList.add('is-next');
@@ -78,12 +80,18 @@
   }
 
   function pulse(ch, className, duration) {
-    const node = keyNodes[String(ch).toLowerCase()];
+    const key = String(ch).toLowerCase();
+    const node = keyNodes[key];
     if (!node) { return; }
+    const timerKey = key + ':' + className;
+    if (pulseTimers[timerKey]) { window.clearTimeout(pulseTimers[timerKey]); }
     node.classList.remove(className);
     void node.offsetWidth;   // 强制重排以便重复触发动画
     node.classList.add(className);
-    window.setTimeout(() => node.classList.remove(className), duration);
+    pulseTimers[timerKey] = window.setTimeout(() => {
+      node.classList.remove(className);
+      pulseTimers[timerKey] = null;
+    }, duration);
   }
 
   function flashDown(ch) { pulse(ch, 'is-down', DOWN_MS); }

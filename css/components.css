@@ -86,8 +86,15 @@
 .slot.is-shaking { animation: shake var(--dur-shake) ease-in-out; }
 
 /* ── 虚拟键盘 ────────────────────────── */
-.keyboard { display: flex; flex-direction: column; gap: var(--gap-xs); align-items: center; }
+/* 逐行右移模拟真实 ANSI 键盘的错位（Tab/Caps/Shift 造成的起始位移），
+   让孩子在屏幕上练出的位置记忆能迁移到物理键盘。键距 = 44px 键宽 + 4px 间距 = 48px。 */
+.keyboard { display: flex; flex-direction: column; gap: var(--gap-xs); align-items: flex-start; }
 .kb-row { display: flex; gap: var(--gap-xs); }
+
+.keyboard > .kb-row:nth-child(1) { margin-left: 0; }      /* qwertyuiop：基准行 */
+.keyboard > .kb-row:nth-child(2) { margin-left: 12px; }   /* home 行右移 0.25 键距（Caps 位） */
+.keyboard > .kb-row:nth-child(3) { margin-left: 36px; }   /* 底行右移 0.75 键距（Shift 位） */
+.keyboard > .kb-row:nth-child(4) { margin-left: 150px; }  /* 空格行，落在键盘块中段 */
 
 .kb-key {
   width: 44px;
@@ -110,15 +117,15 @@
 .kb-key.is-down { transform: translateY(2px); border-bottom-width: 1px; }
 .kb-key.is-shaking { animation: shake var(--dur-shake) ease-in-out; }
 
+/* v 键角标：内嵌在键内右上角，不悬浮、不受行间距影响，避免被误认成相邻键的提示 */
 .kb-key .u-hint {
   position: absolute;
-  top: -18px;
-  font-size: 13px;
+  top: 2px;
+  right: 3px;
+  font-size: 11px;
+  line-height: 1;
+  font-weight: 700;
   color: var(--moss-deep);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  padding: 0 4px;
 }
 
 #finger-hint { color: var(--ink-soft); margin-bottom: var(--gap-sm); }
