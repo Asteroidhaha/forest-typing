@@ -53,17 +53,20 @@
 
 .q-emoji { font-size: 84px; line-height: 1.1; }
 
+/* 胶囊形而非固定圆形：短文字保持圆润，长释义（如"跟…一起"）也能完整撑开，不截断。 */
 .q-fallback {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 104px;
+  min-width: 104px;
   height: 104px;
-  border-radius: 50%;
+  padding: 0 var(--gap-lg);
+  border-radius: 999px;
   background: var(--moss-soft);
   color: var(--surface);
-  font-size: 30px;
+  font-size: 26px;
   font-weight: 700;
+  white-space: nowrap;
 }
 
 .q-main { font-size: 56px; font-weight: 700; letter-spacing: 0.12em; }
@@ -82,8 +85,15 @@
 }
 
 .slot.is-filled { border-bottom-color: var(--correct); animation: drop-in var(--dur-drop) var(--ease-bounce); }
-.slot.is-active { border-bottom-color: var(--moss); }
+/* 柿橙 + 呼吸光：和虚拟键盘 .kb-key.is-next 用同一种"这里等你"的视觉语言，
+   橙(正在这里) vs 绿(已完成) 的色相对比比单纯的边框细线醒目得多。 */
+.slot.is-active { border-bottom-color: var(--persimmon); animation: breathe-persimmon var(--dur-breathe) ease-in-out infinite; }
 .slot.is-shaking { animation: shake var(--dur-shake) ease-in-out; }
+
+@keyframes breathe-persimmon {
+  0%, 100% { box-shadow: 0 0 0 0 var(--persimmon-soft); }
+  50% { box-shadow: 0 0 0 6px rgba(224, 138, 75, 0.35); }
+}
 
 /* ── 虚拟键盘 ────────────────────────── */
 /* 逐行右移模拟真实 ANSI 键盘的错位（Tab/Caps/Shift 造成的起始位移），
@@ -128,13 +138,13 @@
   color: var(--moss-deep);
 }
 
-#finger-hint { color: var(--ink-soft); margin-bottom: var(--gap-sm); }
+#finger-hint { color: var(--ink-soft); font-size: 14px; margin-bottom: var(--gap-sm); }
 
 /* ── 狐狸 ───────────────────────────── */
-#fox { font-size: 44px; transition: transform var(--dur-drop) var(--ease-bounce); }
+#fox { font-size: 60px; transition: transform var(--dur-drop) var(--ease-bounce); }
 #fox[data-mood="cheer"] { transform: scale(1.15) rotate(-6deg); }
 #fox[data-mood="tilt"] { transform: rotate(12deg); }
-.fox-line { color: var(--ink-soft); }
+.fox-line { color: var(--ink); font-size: 18px; font-weight: 600; }
 .fox-flame { color: var(--persimmon); font-weight: 700; }
 
 /* ── 星星与关卡 ──────────────────────── */

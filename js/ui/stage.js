@@ -2,8 +2,12 @@
 (function () {
   'use strict';
 
+  const SHAKE_MS = 300; // 对齐 css/tokens.css 的 --dur-shake
+  const STAR_MS = 700;  // --dur-star(600ms) + 100ms 清理缓冲，需大于等于 CSS 过渡时长，否则星星会在动画播完前被摘除
+
   let slotNodes = [];
   let rootNode = null;
+  let shakeTimer = null;
 
   function isEnglish(question) { return question.id.indexOf('en:') === 0; }
   function isChinese(question) { return question.id.indexOf('zh:') === 0; }
@@ -25,11 +29,14 @@
       node.textContent = item.e;
       return node;
     }
-    const gloss = isEnglish(question) ? item.z : item.h;
+    // 中文条目没有独立于汉字之外的释义字段，勉强用汉字本身兜底只是把主字重复一遍；
+    // 版面直接留给下方的大汉字 + 拼音，不渲染徽章。
+    if (isChinese(question)) { return null; }
+    const gloss = item.z;
     if (!gloss) { return null; }
     const node = document.createElement('div');
     node.className = 'q-fallback';
-    node.textContent = gloss.slice(0, 2);
+    node.textContent = gloss;
     return node;
   }
 
@@ -76,7 +83,9 @@
   }
 
   function render(question) {
+    if (!question || typeof question.keys !== 'string') { return; }
     rootNode = rootNode || document.getElementById('stage-slot');
+    if (!rootNode) { return; }
     rootNode.innerHTML = '';
     rootNode.appendChild(buildCard(question));
     rootNode.appendChild(buildSlots(question.keys.length));
@@ -84,21 +93,26 @@
   }
 
   function fill(typed) {
+    const value = typeof typed === 'string' ? typed : '';
     slotNodes.forEach((slot, i) => {
-      const ch = typed[i];
+      const ch = value[i];
       slot.textContent = ch || '';
       slot.classList.toggle('is-filled', Boolean(ch));
-      slot.classList.toggle('is-active', i === typed.length);
+      slot.classList.toggle('is-active', i === value.length);
     });
   }
 
   function shakeActive() {
     const active = slotNodes.find((s) => s.classList.contains('is-active'));
     if (!active) { return; }
+    if (shakeTimer) { window.clearTimeout(shakeTimer); }
     active.classList.remove('is-shaking');
     void active.offsetWidth;
     active.classList.add('is-shaking');
-    window.setTimeout(() => active.classList.remove('is-shaking'), 300);
+    shakeTimer = window.setTimeout(() => {
+      active.classList.remove('is-shaking');
+      shakeTimer = null;
+    }, SHAKE_MS);
   }
 
   function setFox(mood, line) {
@@ -141,7 +155,7 @@
       star.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(0.4)';
       star.style.opacity = '0';
     });
-    window.setTimeout(() => star.remove(), 700);
+    window.setTimeout(() => star.remove(), STAR_MS);
   }
 
   window.FT = window.FT || {};
