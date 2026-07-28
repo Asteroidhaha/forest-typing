@@ -34,6 +34,14 @@
     };
   }
 
+  function deepClone(obj) {
+    try {
+      return JSON.parse(JSON.stringify(obj));
+    } catch (err) {
+      return cloneDefault();
+    }
+  }
+
   function resolveBackend(backend) {
     if (backend) { return backend; }
     if (typeof window !== 'undefined' && window.localStorage) { return window.localStorage; }
@@ -42,8 +50,10 @@
 
   function probe(backend) {
     if (!backend) { return false; }
+    const canaryKey = STORAGE_KEY + ':probe';
     try {
-      backend.getItem(STORAGE_KEY);
+      backend.setItem(canaryKey, 'probe');
+      backend.removeItem(canaryKey);
       return true;
     } catch (err) {
       return false;
@@ -56,7 +66,7 @@
     let memory = null;
 
     function load() {
-      if (!isPersistent) { return memory ? memory : cloneDefault(); }
+      if (!isPersistent) { return deepClone(memory || cloneDefault()); }
       let raw = null;
       try { raw = target.getItem(STORAGE_KEY); } catch (err) { return cloneDefault(); }
       if (!raw) { return cloneDefault(); }
@@ -67,7 +77,7 @@
     }
 
     function save(state) {
-      memory = { ...state };
+      memory = deepClone(state);
       if (!isPersistent) { return false; }
       try {
         target.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -82,9 +92,10 @@
 
   function rollDaily(state, todayStr) {
     if (state.daily && state.daily.date === todayStr) { return state; }
+    const goal = (state.daily && typeof state.daily.goal === 'number') ? state.daily.goal : DEFAULT_GOAL;
     return {
       ...state,
-      daily: { date: todayStr, done: 0, goal: (state.daily && state.daily.goal) || DEFAULT_GOAL }
+      daily: { date: todayStr, done: 0, goal: goal }
     };
   }
 

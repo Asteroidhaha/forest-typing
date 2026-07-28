@@ -8,6 +8,7 @@ function memoryBackend(initial) {
   return {
     getItem: (k) => (k in box ? box[k] : null),
     setItem: (k, v) => { box[k] = String(v); },
+    removeItem: (k) => { delete box[k]; },
     _box: box
   };
 }
@@ -15,7 +16,16 @@ function memoryBackend(initial) {
 function throwingBackend() {
   return {
     getItem: () => { throw new Error('denied'); },
-    setItem: () => { throw new Error('denied'); }
+    setItem: () => { throw new Error('denied'); },
+    removeItem: () => { throw new Error('denied'); }
+  };
+}
+
+function partialBackend() {
+  return {
+    getItem: (k) => null,
+    setItem: () => { throw new Error('quota exceeded'); },
+    removeItem: () => { throw new Error('quota exceeded'); }
   };
 }
 
@@ -80,4 +90,43 @@ test('rollDaily 不修改入参', () => {
 
 test('DEFAULT_STATE 被冻结，防止意外污染', () => {
   assert.strictEqual(Object.isFrozen(Storage.DEFAULT_STATE), true);
+});
+
+test('DEFAULT_STATE 嵌套层也被冻结', () => {
+  assert.strictEqual(Object.isFrozen(Storage.DEFAULT_STATE.daily), true);
+  assert.strictEqual(Object.isFrozen(Storage.DEFAULT_STATE.progress), true);
+  assert.strictEqual(Object.isFrozen(Storage.DEFAULT_STATE.mastery), true);
+});
+
+test('降级态连续两次 load() 返回不同引用', () => {
+  const s = Storage.create(throwingBackend());
+  s.save({ ...Storage.DEFAULT_STATE, stars: 5 });
+  const first = s.load();
+  const second = s.load();
+  assert.notStrictEqual(first, second, '应该是不同的对象引用');
+  assert.strictEqual(first.stars, 5);
+  assert.strictEqual(second.stars, 5);
+  first.stars = 99;
+  assert.strictEqual(second.stars, 5, '修改第一个不应影响第二个');
+});
+
+test('save() 后修改原 state 不影响 load()', () => {
+  const backend = memoryBackend({});
+  const s = Storage.create(backend);
+  const state = { ...Storage.DEFAULT_STATE, progress: { 'level-1': { best: 2 } } };
+  s.save(state);
+  state.progress['level-1'].best = 3;
+  const loaded = s.load();
+  assert.strictEqual(loaded.progress['level-1'].best, 2, '应该是保存时的值，不受后续修改影响');
+});
+
+test('rollDaily 在 goal 为 0 时保留 0', () => {
+  const before = { ...Storage.DEFAULT_STATE, daily: { date: '2026-07-27', done: 5, goal: 0 } };
+  const after = Storage.rollDaily(before, '2026-07-28');
+  assert.strictEqual(after.daily.goal, 0, '应该保留 0，不应变成 3');
+});
+
+test('后端 getItem 可用但 setItem 抛错时，isPersistent() 为 false', () => {
+  const s = Storage.create(partialBackend());
+  assert.strictEqual(s.isPersistent(), false, '应该检测到 setItem 失败');
 });
