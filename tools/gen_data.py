@@ -114,8 +114,11 @@ ZH_THEMES = (
 # 打错、或在两个主题间挪错条目，只要总数不变就会静默通过，而 levels.js
 # 的孤儿告警只是软警告不会中断。
 ZH_CHAR_QUOTA = {
-    "body": 50, "family": 40, "animals": 60, "plants": 45, "nature": 60,
-    "numbers": 40, "position": 40, "verbs": 80, "colors": 30, "things": 70,
+    # family/numbers/position/colors 下调、animals/verbs/things 上调：这四个
+    # 主题在 40/40/40/30 的原配额下，6 岁儿童适龄且能独立成义的单字实际不够，
+    # 逼出了绑定语素和语义错位的凑数字；后三个主题的适龄单字反而富余。
+    "body": 50, "family": 30, "animals": 72, "plants": 45, "nature": 60,
+    "numbers": 30, "position": 32, "verbs": 92, "colors": 22, "things": 82,
     "time": 45, "fruit": 45, "food": 45, "school": 50,
 }
 ZH_WORD_QUOTA = {

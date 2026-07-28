@@ -57,7 +57,6 @@ family	弟	👦
 family	妹	👧
 family	爷	👴
 family	奶	👵
-family	人
 family	叔
 family	姑
 family	姨
@@ -76,19 +75,10 @@ family	兄
 family	嫂
 family	亲
 family	家
-family	户
 family	婶
 family	伯
-family	辈
-family	娃
 family	童
-family	疼
 family	养
-family	情
-family	陪
-family	聚
-family	老
-family	暖
 animals	兔	🐰
 animals	羊	🐑
 animals	马	🐴
@@ -149,6 +139,18 @@ animals	螺
 animals	蛤
 animals	鲶
 animals	鼬
+animals	獭
+animals	貂
+animals	鹭
+animals	鲍
+animals	鲈
+animals	鳕
+animals	豺
+animals	獾
+animals	鹫
+animals	隼
+animals	羚
+animals	犀
 plants	树	🌳
 plants	叶	🍂
 plants	花	🌸
@@ -188,12 +190,12 @@ plants	苔
 plants	菌
 plants	籽
 plants	桑
-plants	干
 plants	秆
 plants	芳
-plants	荫
 plants	蕨
-plants	蓬
+plants	枯
+plants	芯
+plants	苞
 nature	山	⛰️
 nature	水	💧
 nature	火	🔥
@@ -248,12 +250,12 @@ nature	洞
 nature	岸
 nature	湾
 nature	洋
-nature	川
 nature	陡
 nature	荒
 nature	涌
-nature	雹
-nature	涧
+nature	旱
+nature	冻
+nature	融
 numbers	一	1️⃣
 numbers	二	2️⃣
 numbers	三	3️⃣
@@ -275,25 +277,15 @@ numbers	对
 numbers	多
 numbers	少
 numbers	几
-numbers	第
 numbers	单
 numbers	倍
 numbers	元
 numbers	个
-numbers	率
-numbers	序
-numbers	码
-numbers	计
 numbers	算
 numbers	加
 numbers	减
-numbers	乘
-numbers	除
-numbers	等
-numbers	连
-numbers	排
 numbers	位
-numbers	均
+numbers	共
 position	上	⬆️
 position	下	⬇️
 position	左	⬅️
@@ -317,23 +309,15 @@ position	顶
 position	底
 position	边
 position	旁
-position	间
-position	央
 position	侧
 position	斜
 position	横
 position	竖
 position	正
 position	反
-position	周
-position	围
-position	环
 position	绕
 position	圈
 position	角
-position	界
-position	端
-position	距
 verbs	走	🚶
 verbs	跑	🏃
 verbs	跳	🤸
@@ -414,6 +398,18 @@ verbs	抢
 verbs	让
 verbs	帮
 verbs	救
+verbs	玩
+verbs	开
+verbs	关
+verbs	拆
+verbs	捡
+verbs	搬
+verbs	撕
+verbs	叠
+verbs	装
+verbs	撞
+verbs	甩
+verbs	折
 colors	红	🔴
 colors	橙	🟠
 colors	黄	🟡
@@ -436,14 +432,6 @@ colors	暗
 colors	鲜
 colors	浓
 colors	淡
-colors	斑
-colors	靛
-colors	赤
-colors	褐
-colors	朱
-colors	耀
-colors	炫
-colors	闪
 things	椅	🪑
 things	窗	🪟
 things	门	🚪
@@ -509,11 +497,23 @@ things	笛
 things	网
 things	链
 things	轮
-things	胎
+things	锯
 things	翼
 things	秤
 things	铲
 things	钳
+things	床
+things	凳
+things	表
+things	笼
+things	卡
+things	哨
+things	炮
+things	枪
+things	剑
+things	筷
+things	橱
+things	灶
 time	时	⏰
 time	早	🌅
 time	晚	🌙
