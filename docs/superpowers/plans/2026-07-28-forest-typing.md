@@ -1566,6 +1566,7 @@ hanzipy>=0.4
     ./.venv/bin/python tools/gen_data.py
 """
 import csv
+import unicodedata
 import json
 import pathlib
 import sys
@@ -1795,7 +1796,11 @@ def build_chinese(path: pathlib.Path, expect: int, is_word: bool) -> list:
             sys.exit(f"{path.name} 第 {lineno} 行条目重复: {text!r}")
         seen.add(text)
 
-        toned = "".join(x[0] for x in pinyin(text, style=Style.TONE))
+        # 强制 NFC 预组合：js/core/pinyin.js 的 TONE_MAP 键是预组合字符，
+        # 若拼音以 NFD（基字符 + 组合声调符）形式落盘，声调将无法剥离。
+        toned = unicodedata.normalize(
+            "NFC", "".join(x[0] for x in pinyin(text, style=Style.TONE))
+        )
         keys = "".join(lazy_pinyin(text, v_to_u=False))
         if not keys.isascii() or not keys.isalpha():
             sys.exit(f"{path.name} 第 {lineno} 行拼音含非法字符: {text!r} -> {keys!r}")
