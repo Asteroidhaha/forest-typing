@@ -22,7 +22,7 @@
 - **文件规模**：单文件不超过 400 行。`js/data/*.js` 生成产物豁免。
 - **命名**：变量与函数 `camelCase`；布尔量以 `is`/`has`/`should`/`can` 开头；常量 `UPPER_SNAKE_CASE`；命名空间对象 `PascalCase`。
 - **UMD 模板**：`js/core/*.js` 一律使用 Task 1 建立的 UMD 包装模板，不得偏离。
-- **测试命令**：`node --test tests/`。覆盖率：`node --test --experimental-test-coverage tests/`。`js/core/` 行覆盖目标 ≥ 80%。
+- **测试命令**：`node --test`。覆盖率：`node --test --experimental-test-coverage`。`js/core/` 行覆盖目标 ≥ 80%。
 - **不惩罚原则**：任何情况下打错都不得前进、不得扣分、不得跳过、不得播放刺耳音效。这条约束优先于其它一切交互设计。
 - **降级不中断**：任何能力探测失败（TTS / AudioContext / localStorage）都只能静默降级，禁止弹出技术性错误信息或阻塞练习流程。
 - **配色与动效**：一律引用 `css/tokens.css` 中的 CSS 变量，禁止在组件样式里硬编码色值或时长。
@@ -1206,7 +1206,7 @@ Expected: PASS，22 项测试全绿
 - [ ] **Step 5: 全量回归并提交**
 
 ```bash
-node --test tests/
+node --test
 git add js/core/session.js tests/session.test.js
 git commit -m "feat: 添加关卡状态机与按键判定"
 ```
@@ -1507,7 +1507,7 @@ Expected: PASS，13 项测试全绿
 - [ ] **Step 5: 全量回归并提交**
 
 ```bash
-node --test tests/
+node --test
 git add js/core/levels.js tests/levels.test.js
 git commit -m "feat: 添加关卡装配与解锁判定"
 ```
@@ -3708,7 +3708,7 @@ git commit -m "feat: 添加三屏切换、关卡列表与结算屏"
 - [ ] **Step 3: 修复验证中发现的问题并提交**
 
 ```bash
-node --test tests/
+node --test
 git add js/app.js
 git commit -m "feat: 装配应用主流程与输入法拦截检测"
 ```
@@ -3724,7 +3724,7 @@ git commit -m "feat: 装配应用主流程与输入法拦截检测"
 - [ ] **Step 1: 跑覆盖率，补齐不足 80% 的核心模块**
 
 ```bash
-node --test --experimental-test-coverage tests/
+node --test --experimental-test-coverage
 ```
 
 Expected: `js/core/` 下各文件行覆盖 ≥ 80%。低于阈值的模块，针对未覆盖分支补测试后重跑。
@@ -3756,7 +3756,7 @@ console.log(FT.Levels.buildEnglish([], []));   // 期望 []，不抛错
 ```markdown
 # 手动验收清单
 
-每次改动 UI 层后走一遍。核心层由 `node --test tests/` 覆盖。
+每次改动 UI 层后走一遍。核心层由 `node --test` 覆盖。
 
 ## 环境
 - [ ] Chrome 双击 `index.html` 可用
@@ -3810,7 +3810,7 @@ console.log(FT.Levels.buildEnglish([], []));   // 期望 []，不抛错
 - [ ] **Step 5: 提交**
 
 ```bash
-node --test tests/
+node --test
 git add docs/manual-acceptance.md
 git commit -m "test: 补齐核心层覆盖率并添加手动验收清单"
 ```
@@ -3821,10 +3821,10 @@ git commit -m "test: 补齐核心层覆盖率并添加手动验收清单"
 
 ```bash
 # 跑测试
-node --test tests/
+node --test
 
 # 跑测试带覆盖率
-node --test --experimental-test-coverage tests/
+node --test --experimental-test-coverage
 
 # 首次准备生成环境
 python3 -m venv .venv && ./.venv/bin/pip install -r tools/requirements.txt
