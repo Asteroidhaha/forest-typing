@@ -9,13 +9,19 @@
   let rootNode = null;
   let shakeTimer = null;
 
-  function isEnglish(question) { return question.id.indexOf('en:') === 0; }
-  function isChinese(question) { return question.id.indexOf('zh:') === 0; }
+  // 兜底放在这两个共享 helper 里：buildCard/buildVisual/displayTextOf/langOf
+  // 以及任何未来新增的读 question.id 的代码，都会经过它们，一次挡住非法入参。
+  function isEnglish(question) {
+    return Boolean(question) && typeof question.id === 'string' && question.id.indexOf('en:') === 0;
+  }
+  function isChinese(question) {
+    return Boolean(question) && typeof question.id === 'string' && question.id.indexOf('zh:') === 0;
+  }
 
   function langOf(question) { return isEnglish(question) ? 'en-US' : 'zh-CN'; }
 
   function displayTextOf(question) {
-    const item = question.item || {};
+    const item = (question && question.item) || {};
     if (isEnglish(question)) { return item.w || ''; }
     if (isChinese(question)) { return item.h || ''; }
     return '';
