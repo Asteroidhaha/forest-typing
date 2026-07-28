@@ -2584,8 +2584,18 @@ body {
 .slot.is-shaking { animation: shake var(--dur-shake) ease-in-out; }
 
 /* ── 虚拟键盘 ────────────────────────── */
-.keyboard { display: flex; flex-direction: column; gap: var(--gap-xs); align-items: center; }
+/* 三行必须复现真实 ANSI 键盘的逐行右移，键距 = 44px 键宽 + 4px gap = 48px：
+   qwertyuiop 起始 1.5u（Tab 后）→ 偏移 0
+   asdfghjkl;' 起始 1.75u（Caps 后）→ 偏移 12px（0.25 键距）
+   zxcvbnm,./ 起始 2.25u（Shift 后）→ 偏移 36px（0.75 键距）
+   若让各行各自居中，home 行因有 11 键反而最靠左、q 与 z 同列，方向与真键盘
+   相反 —— 这套屏幕键盘的全部目的是把空间记忆迁移到物理键盘，几何搞反等于
+   在教错的位置感，比没有键盘更糟。 */
+.keyboard { display: flex; flex-direction: column; gap: var(--gap-xs); align-items: flex-start; }
 .kb-row { display: flex; gap: var(--gap-xs); }
+.kb-row:nth-child(2) { margin-left: 12px; }
+.kb-row:nth-child(3) { margin-left: 36px; }
+.kb-row:nth-child(4) { margin-left: 150px; }   /* 空格条落在键盘块中段 */
 
 .kb-key {
   width: 44px;
