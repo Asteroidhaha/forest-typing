@@ -3,7 +3,12 @@
   'use strict';
 
   const IME_HIDE_MS = 4000;
-  const NEXT_QUESTION_MS = 1400;
+  // 会朗读时的下一题间隔：实测中文最长词（五颜六色）1077ms、英文最长词（disappointed）1020ms，
+  // 留出余量确保语音读完再出下一题，避免被截断。
+  const NEXT_QUESTION_WITH_SPEECH_MS = 1400;
+  // 不会朗读时的下一题间隔（无语音包或已静音）：没有朗读要等，只需留够孩子看清
+  // “这题打完了”视觉反馈（星星飞入、狐狸鼓掌）的最小停顿，避免死等造成迟钝感。
+  const NEXT_QUESTION_SILENT_MS = 700;
   const MS_PER_MINUTE = 60000;
 
   const storage = FT.Storage.create();
@@ -154,10 +159,11 @@
     FT.Audio.speak(FT.Stage.displayTextOf(finished), FT.Stage.langOf(finished));
     FT.Keyboard.highlightNext(null);
 
+    const delay = FT.Audio.canSpeak() ? NEXT_QUESTION_WITH_SPEECH_MS : NEXT_QUESTION_SILENT_MS;
     if (outcome.event === 'session-done') {
-      window.setTimeout(finishSession, NEXT_QUESTION_MS);
+      window.setTimeout(finishSession, delay);
     } else {
-      window.setTimeout(presentQuestion, NEXT_QUESTION_MS);
+      window.setTimeout(presentQuestion, delay);
     }
   }
 

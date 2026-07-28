@@ -11,6 +11,22 @@
     });
   }
 
+  // 每日目标是否已达成。done 可能因为跨关卡继续练习而超过 goal，
+  // 但这只是内部计数（用于成绩统计），显示层不应把超出部分展示成分子大于分母的假分数。
+  function isDailyGoalDone(daily) {
+    const goal = (daily && daily.goal) || 0;
+    const done = (daily && daily.done) || 0;
+    return done >= goal;
+  }
+
+  // 封顶后的「完成/目标」分数文案：达成目标后分子固定为 goal，不再随 done 继续增长。
+  function dailyFractionText(daily, separator) {
+    const goal = (daily && daily.goal) || 0;
+    const done = (daily && daily.done) || 0;
+    const shown = isDailyGoalDone(daily) ? goal : done;
+    return shown + separator + goal;
+  }
+
   function renderTopbar(state) {
     if (!state) { return; }
     const stars = String(state.stars || 0);
@@ -21,7 +37,8 @@
 
     const daily = document.getElementById('daily-progress');
     if (daily && state.daily) {
-      daily.textContent = '今日 ' + state.daily.done + '/' + state.daily.goal;
+      const suffix = isDailyGoalDone(state.daily) ? ' ✓' : '';
+      daily.textContent = '今日 ' + dailyFractionText(state.daily, '/') + suffix;
     }
   }
 
@@ -210,7 +227,7 @@
       ['练过的字词', Object.keys(mastery).length + ' 个'],
       ['🏮 拼音岛', countCleared(zh, progress) + ' / ' + zh.length + ' 关'],
       ['🌿 字母林', countCleared(en, progress) + ' / ' + en.length + ' 关'],
-      ['今日目标', daily.done + ' / ' + daily.goal + ' 关']
+      ['今日目标', dailyFractionText(daily, ' / ') + (isDailyGoalDone(daily) ? ' 关 ✓' : ' 关')]
     ];
     rows.forEach((row) => panel.appendChild(statRow(row[0], row[1])));
   }
