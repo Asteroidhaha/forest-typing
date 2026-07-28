@@ -9,5 +9,5 @@ window.FT.Data.enKeys = [
   { id: 'bottom-row', title: '下排字母',    chars: 'zxcvbnm' },
   { id: 'all-letters', title: '全部字母',   chars: 'abcdefghijklmnopqrstuvwxyz' },
   { id: 'shift-caps', title: '大写字母',    chars: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ' },
-  { id: 'punctuation', title: '常用标点',   chars: ",.?!'" }
+  { id: 'punctuation', title: '常用标点',   chars: ",.;'/" }
 ];
