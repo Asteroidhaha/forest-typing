@@ -50,14 +50,25 @@
 
   function probe(backend) {
     if (!backend) { return false; }
-    const canaryKey = STORAGE_KEY + ':probe';
     try {
-      backend.setItem(canaryKey, 'probe');
-      backend.removeItem(canaryKey);
-      return true;
+      backend.getItem(STORAGE_KEY);
     } catch (err) {
       return false;
     }
+    if (typeof backend.setItem !== 'function' || typeof backend.removeItem !== 'function') {
+      return true;
+    }
+    const canaryKey = STORAGE_KEY + ':probe';
+    try {
+      backend.setItem(canaryKey, 'probe');
+    } catch (err) {
+      return false;
+    }
+    try {
+      backend.removeItem(canaryKey);
+    } catch (err) {
+    }
+    return true;
   }
 
   function create(backend) {

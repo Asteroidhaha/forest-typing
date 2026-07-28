@@ -29,6 +29,25 @@ function partialBackend() {
   };
 }
 
+function backendWithoutRemoveItem(initial) {
+  const box = { ...initial };
+  return {
+    getItem: (k) => (k in box ? box[k] : null),
+    setItem: (k, v) => { box[k] = String(v); },
+    _box: box
+  };
+}
+
+function backendWithFailingRemoveItem(initial) {
+  const box = { ...initial };
+  return {
+    getItem: (k) => (k in box ? box[k] : null),
+    setItem: (k, v) => { box[k] = String(v); },
+    removeItem: () => { throw new Error('remove failed'); },
+    _box: box
+  };
+}
+
 test('空后端返回默认状态', () => {
   const s = Storage.create(memoryBackend({}));
   const state = s.load();
@@ -129,4 +148,18 @@ test('rollDaily 在 goal 为 0 时保留 0', () => {
 test('后端 getItem 可用但 setItem 抛错时，isPersistent() 为 false', () => {
   const s = Storage.create(partialBackend());
   assert.strictEqual(s.isPersistent(), false, '应该检测到 setItem 失败');
+});
+
+test('后端缺少 removeItem 属性时，isPersistent() 为 true 且无残留 canary 键', () => {
+  const backend = backendWithoutRemoveItem({});
+  const s = Storage.create(backend);
+  assert.strictEqual(s.isPersistent(), true, '有 getItem 和 setItem 就应报告 true');
+  assert.strictEqual(backend._box['forest-typing-v1:probe'], undefined, '不应有残留 canary 键');
+});
+
+test('后端 removeItem 抛错时，isPersistent() 仍为 true', () => {
+  const backend = backendWithFailingRemoveItem({});
+  const s = Storage.create(backend);
+  assert.strictEqual(s.isPersistent(), true, 'setItem 成功就应报告 true，removeItem 失败不改判定');
+  assert.strictEqual(backend._box['forest-typing-v1:probe'], 'probe', 'removeItem 失败时 canary 键无法被清理');
 });
