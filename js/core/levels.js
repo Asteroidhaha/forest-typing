@@ -49,45 +49,58 @@
   };
 
   const DIFFICULTY_LABEL = { 1: '入门', 2: '进阶', 3: '挑战' };
+  const DIFFICULTIES = [1, 2, 3];
 
-  function themeMeta(table, theme) {
-    return table[theme] || { title: theme, icon: '🌿' };
-  }
-
-  function groupByThemeAndDifficulty(items) {
-    return items.reduce((acc, item) => {
+  function bucketByThemeAndDifficulty(items, metaTable, track, stage) {
+    const buckets = Object.create(null);
+    const orphanThemes = new Set();
+    items.forEach((item) => {
+      if (!metaTable[item.t]) { orphanThemes.add(item.t); return; }
       const key = item.t + '.' + item.d;
-      if (!acc[key]) { acc[key] = { theme: item.t, difficulty: item.d, items: [] }; }
-      acc[key].items.push(item);
-      return acc;
-    }, Object.create(null));
+      if (!buckets[key]) { buckets[key] = []; }
+      buckets[key].push(item);
+    });
+    if (orphanThemes.size > 0) {
+      console.warn(
+        '[FT.Levels] ' + track + '.' + stage + ' 词库中出现主题表未声明的主题，已忽略: ' +
+        [...orphanThemes].join(', ')
+      );
+    }
+    return buckets;
   }
 
   function wordLevels(items, track, stage, metaTable) {
-    const groups = groupByThemeAndDifficulty(items);
-    return Object.keys(groups).map((key) => {
-      const group = groups[key];
-      const meta = themeMeta(metaTable, group.theme);
-      return {
-        id: track + '.' + stage + '.' + group.theme + '.' + group.difficulty,
-        track,
-        stage,
-        title: meta.title + ' · ' + (DIFFICULTY_LABEL[group.difficulty] || group.difficulty),
-        icon: meta.icon,
-        pool: group.items.slice()
-      };
+    const buckets = bucketByThemeAndDifficulty(items, metaTable, track, stage);
+    const levels = [];
+    Object.keys(metaTable).forEach((theme) => {
+      DIFFICULTIES.forEach((difficulty) => {
+        const pool = buckets[theme + '.' + difficulty];
+        if (!pool || pool.length === 0) { return; }
+        const meta = metaTable[theme];
+        levels.push({
+          id: track + '.' + stage + '.' + theme + '.' + difficulty,
+          track,
+          stage,
+          title: meta.title + ' · ' + (DIFFICULTY_LABEL[difficulty] || difficulty),
+          icon: meta.icon,
+          pool: pool.slice()
+        });
+      });
     });
+    return levels;
   }
 
   function buildEnglish(enKeys, enWords) {
-    const keyLevels = enKeys.map((drill) => ({
-      id: 'en.keys.' + drill.id,
-      track: 'en',
-      stage: 'keys',
-      title: drill.title,
-      icon: '⌨️',
-      pool: [...drill.chars].map((ch) => ({ s: ch }))
-    }));
+    const keyLevels = enKeys
+      .map((drill) => ({
+        id: 'en.keys.' + drill.id,
+        track: 'en',
+        stage: 'keys',
+        title: drill.title,
+        icon: '⌨️',
+        pool: [...drill.chars].map((ch) => ({ s: ch }))
+      }))
+      .filter((level) => level.pool.length > 0);
     return keyLevels.concat(wordLevels(enWords, 'en', 'words', EN_THEME_META));
   }
 

@@ -55,6 +55,53 @@ test('词包关的题池只含该主题该难度的词', () => {
   assert.deepStrictEqual(level.pool.map((x) => x.w), ['cat', 'dog']);
 });
 
+test('词包关排列顺序由主题表决定，与词库数组顺序无关', () => {
+  const reversed = [...EN_WORDS].reverse();
+  const idsOriginal = Levels.buildEnglish(EN_KEYS, EN_WORDS)
+    .filter((l) => l.stage === 'words')
+    .map((l) => l.id);
+  const idsReversed = Levels.buildEnglish(EN_KEYS, reversed)
+    .filter((l) => l.stage === 'words')
+    .map((l) => l.id);
+  assert.deepStrictEqual(idsReversed, idsOriginal);
+});
+
+test('同一主题内难度关卡按 1→2→3 升序排列，与数据出现顺序无关', () => {
+  const words = [
+    { w: 'bird', t: 'animals', d: 2 },
+    { w: 'cat', t: 'animals', d: 1 }
+  ];
+  const ids = Levels.buildEnglish([], words).map((l) => l.id);
+  assert.deepStrictEqual(ids, ['en.words.animals.1', 'en.words.animals.2']);
+});
+
+test('词库含主题表未声明的主题时该词条不产出关卡，且不影响其它关卡', () => {
+  const words = [
+    { w: 'cat', t: 'animals', d: 1 },
+    { w: 'xyz', t: 'unknown-theme', d: 1 }
+  ];
+  const originalWarn = console.warn;
+  const warnings = [];
+  console.warn = (msg) => warnings.push(msg);
+  try {
+    const levels = Levels.buildEnglish([], words);
+    assert.deepStrictEqual(levels.map((l) => l.id), ['en.words.animals.1']);
+    assert.ok(warnings.some((msg) => msg.includes('unknown-theme')), '应通过 console.warn 报出孤儿主题');
+  } finally {
+    console.warn = originalWarn;
+  }
+});
+
+test('键位关字符为空时不产生空题池关卡', () => {
+  const keysWithEmpty = [
+    { id: 'k1', title: 'x', chars: 'as' },
+    { id: 'k2', title: 'y', chars: '' }
+  ];
+  const levels = Levels.buildEnglish(keysWithEmpty, []);
+  assert.strictEqual(levels.length, 1);
+  assert.strictEqual(levels[0].id, 'en.keys.k1');
+});
+
 test('中文三阶段依次为拼音基础、单字、词语', () => {
   const levels = Levels.buildChinese(ZH_PINYIN, ZH_CHARS, ZH_WORDS);
   const stages = [...new Set(levels.map((l) => l.stage))];
@@ -87,7 +134,10 @@ test('所有关卡 id 唯一', () => {
 });
 
 test('所有关卡题池非空', () => {
-  const all = Levels.buildEnglish(EN_KEYS, EN_WORDS);
+  const all = [
+    ...Levels.buildEnglish(EN_KEYS, EN_WORDS),
+    ...Levels.buildChinese(ZH_PINYIN, ZH_CHARS, ZH_WORDS)
+  ];
   assert.ok(all.every((l) => l.pool.length > 0));
 });
 
@@ -101,6 +151,17 @@ test('后续关卡需前一关拿到至少一星', () => {
   assert.strictEqual(Levels.isUnlocked(levels[1], {}), false);
   const progress = { [levels[0].id]: { best: 1 } };
   assert.strictEqual(Levels.isUnlocked(levels[1], progress), true);
+});
+
+test('第三关及更后需要前面所有关卡依次通关', () => {
+  const levels = Levels.buildEnglish(EN_KEYS, EN_WORDS);
+  assert.strictEqual(Levels.isUnlocked(levels[2], {}), false, '前两关都没通关时第三关锁着');
+
+  const onlyFirst = { [levels[0].id]: { best: 1 } };
+  assert.strictEqual(Levels.isUnlocked(levels[2], onlyFirst), false, '只通关第一关时第三关仍锁着');
+
+  const firstTwo = { [levels[0].id]: { best: 1 }, [levels[1].id]: { best: 1 } };
+  assert.strictEqual(Levels.isUnlocked(levels[2], firstTwo), true, '前两关都通关后第三关解锁');
 });
 
 test('空词库不抛错', () => {
